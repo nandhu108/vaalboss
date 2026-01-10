@@ -531,6 +531,7 @@ npx cap open ios      # Opens Xcode
 
 ### Common Issues
 
+
 **Port Already in Use:**
 ```bash
 # Windows

@@ -201,15 +201,16 @@ const OnboardingTemplates = () => {
   ]
 
   return (
-    <div>
-      <div className="flex justify-between items-center mb-6">
-        <div>
-          <h1 className="text-3xl font-bold text-gray-900">Onboarding Templates</h1>
-          <p className="text-gray-600 mt-1">Create and manage reusable onboarding templates</p>
+    <div className="space-y-6">
+      {/* Enhanced Header */}
+      <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-8">
+        <div className="space-y-1">
+          <h1 className="text-3xl sm:text-4xl font-bold text-gray-900 tracking-tight">Onboarding Templates</h1>
+          <p className="text-gray-600 text-sm sm:text-base">Create and manage reusable onboarding templates</p>
         </div>
         {user?.role === 'admin' && (
           <Link to="/onboarding/templates/new">
-            <Button>
+            <Button className="bg-gradient-to-r from-primary-600 to-primary-700 hover:from-primary-700 hover:to-primary-800 shadow-md hover:shadow-lg transition-all duration-200">
               <Plus className="h-4 w-4 mr-2" />
               Create Template
             </Button>
@@ -217,7 +218,12 @@ const OnboardingTemplates = () => {
         )}
       </div>
 
-      <div className="card mb-6">
+      {/* Enhanced Filters */}
+      <div className="card mb-6 shadow-md hover:shadow-lg transition-shadow duration-200 border-t-4 border-t-primary-500">
+        <div className="flex items-center gap-2 mb-4 pb-3 border-b border-gray-200">
+          <Search className="h-5 w-5 text-primary-600" />
+          <h3 className="text-lg font-semibold text-gray-900">Search & Filters</h3>
+        </div>
         <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
           <div className="md:col-span-2">
             <div className="relative">
@@ -255,9 +261,25 @@ const OnboardingTemplates = () => {
             ]}
           />
         </div>
+        {(search || categoryFilter || statusFilter) && (
+          <div className="mt-4 pt-4 border-t border-gray-200">
+            <Button
+              variant="secondary"
+              size="sm"
+              onClick={() => {
+                setSearch('')
+                setCategoryFilter('')
+                setStatusFilter('')
+              }}
+              className="text-sm"
+            >
+              Clear All Filters
+            </Button>
+          </div>
+        )}
       </div>
 
-      <div className="card">
+      <div className="card shadow-md">
         <Table
           columns={columns}
           data={data || []}

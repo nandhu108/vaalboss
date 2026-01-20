@@ -63,36 +63,40 @@ const GoalDetail = () => {
 
   return (
     <div>
-      <div className="flex justify-between items-center mb-6">
-        <div className="flex items-center space-x-4">
-          <Link to="/performance/goals">
-            <Button variant="secondary">
-              <ArrowLeft className="h-4 w-4 mr-2" />
-              Back
-            </Button>
-          </Link>
-          <div>
-            <h1 className="text-3xl font-bold text-gray-900">{goal.title}</h1>
-            <p className="text-gray-600 mt-1">
-              {goal.employee?.firstName} {goal.employee?.lastName} - {goal.performanceCycle?.name}
-            </p>
+      {/* Professional Header Banner */}
+      <div className="bg-gradient-to-r from-primary-700 to-primary-800 text-white px-6 py-8 mb-6 rounded-lg shadow-lg">
+        <div className="flex items-center justify-between">
+          <div className="flex items-center space-x-4">
+            <Link to="/performance/goals">
+              <Button variant="secondary" className="bg-white/10 border-white/20 text-white hover:bg-white/20">
+                <ArrowLeft className="h-4 w-4 mr-2" />
+                Back
+              </Button>
+            </Link>
+            <div>
+              <h1 className="text-3xl font-bold mb-2">{goal.title}</h1>
+              <p className="text-primary-100">
+                {goal.employee?.firstName} {goal.employee?.lastName} - {goal.performanceCycle?.name}
+              </p>
+              <p className="text-primary-200 text-sm font-mono mt-1">Goal ID: {goal._id?.slice(-8) || id}</p>
+            </div>
           </div>
+          {canEdit && (
+            <Link to={`/performance/goals/${id}/edit`}>
+              <Button className="bg-white text-primary-700 hover:bg-primary-50">
+                <Edit className="h-4 w-4 mr-2" />
+                Edit
+              </Button>
+            </Link>
+          )}
         </div>
-        {canEdit && (
-          <Link to={`/performance/goals/${id}/edit`}>
-            <Button>
-              <Edit className="h-4 w-4 mr-2" />
-              Edit
-            </Button>
-          </Link>
-        )}
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
         <div className="lg:col-span-2 space-y-6">
           {/* Goal Information */}
           <div className="card">
-            <h2 className="text-xl font-semibold text-gray-900 mb-4">Goal Details</h2>
+            <h2 className="text-lg font-bold text-gray-900 uppercase mb-4 pb-2 border-b-2 border-primary-600">Goal Details</h2>
             <dl className="space-y-4">
               <div>
                 <dt className="text-sm font-medium text-gray-500">Description</dt>
@@ -147,7 +151,7 @@ const GoalDetail = () => {
           {/* Comments */}
           {goal.comments && goal.comments.length > 0 && (
             <div className="card">
-              <h2 className="text-xl font-semibold text-gray-900 mb-4">Comments</h2>
+              <h2 className="text-lg font-bold text-gray-900 uppercase mb-4 pb-2 border-b-2 border-primary-600">Comments</h2>
               <div className="space-y-4">
                 {goal.comments.map((comment, index) => (
                   <div key={index} className="border-b border-gray-200 pb-4 last:border-0 last:pb-0">
@@ -172,7 +176,7 @@ const GoalDetail = () => {
         <div className="space-y-6">
           {/* Employee Info */}
           <div className="card">
-            <h2 className="text-xl font-semibold text-gray-900 mb-4">Employee</h2>
+            <h2 className="text-lg font-bold text-gray-900 uppercase mb-4 pb-2 border-b-2 border-primary-600">Employee</h2>
             <dl className="space-y-3">
               <div>
                 <dt className="text-sm font-medium text-gray-500">Name</dt>
@@ -212,7 +216,7 @@ const GoalDetail = () => {
 
           {/* Approval Info */}
           <div className="card">
-            <h2 className="text-xl font-semibold text-gray-900 mb-4">Approval Information</h2>
+            <h2 className="text-lg font-bold text-gray-900 uppercase mb-4 pb-2 border-b-2 border-primary-600">Approval Information</h2>
             <dl className="space-y-3">
               <div>
                 <dt className="text-sm font-medium text-gray-500">Proposed By</dt>

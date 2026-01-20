@@ -153,32 +153,37 @@ const PerformanceReviewDetail = () => {
 
   return (
     <div>
-      <div className="flex justify-between items-center mb-6">
-        <div className="flex items-center space-x-4">
-          <Link to="/performance/reviews">
-            <Button variant="secondary">
-              <ArrowLeft className="h-4 w-4 mr-2" />
-              Back
-            </Button>
-          </Link>
-          <div>
-            <h1 className="text-3xl font-bold text-gray-900">
-              {review.employee?.firstName} {review.employee?.lastName}
-            </h1>
-            <p className="text-gray-600 mt-1">
-              {review.performanceCycle?.name} - Performance Review
-            </p>
+      {/* Professional Header Banner */}
+      <div className="bg-gradient-to-r from-primary-700 to-primary-800 text-white px-6 py-8 mb-6 rounded-lg shadow-lg">
+        <div className="flex items-center justify-between">
+          <div className="flex items-center space-x-4">
+            <Link to="/performance/reviews">
+              <Button variant="secondary" className="bg-white/10 border-white/20 text-white hover:bg-white/20">
+                <ArrowLeft className="h-4 w-4 mr-2" />
+                Back
+              </Button>
+            </Link>
+            <div>
+              <h1 className="text-3xl font-bold mb-2">
+                {review.employee?.firstName} {review.employee?.lastName}
+              </h1>
+              <p className="text-primary-100">
+                {review.performanceCycle?.name} - Performance Review
+              </p>
+              <p className="text-primary-200 text-sm font-mono mt-1">Review ID: {review._id?.slice(-8) || id}</p>
+            </div>
           </div>
+          {isLocked && (
+            <Button
+              variant="secondary"
+              onClick={() => setShowUnlockModal(true)}
+              className="bg-white/10 border-white/20 text-white hover:bg-white/20"
+            >
+              <Unlock className="h-4 w-4 mr-2" />
+              Unlock
+            </Button>
+          )}
         </div>
-        {isLocked && (
-          <Button
-            variant="secondary"
-            onClick={() => setShowUnlockModal(true)}
-          >
-            <Unlock className="h-4 w-4 mr-2" />
-            Unlock
-          </Button>
-        )}
       </div>
 
       {isLocked && (
@@ -200,7 +205,7 @@ const PerformanceReviewDetail = () => {
         <div className="lg:col-span-2 space-y-6">
           {/* Goals Overview */}
           <div className="card">
-            <h2 className="text-xl font-semibold text-gray-900 mb-4">Assigned Goals</h2>
+            <h2 className="text-lg font-bold text-gray-900 uppercase mb-4 pb-2 border-b-2 border-primary-600">Assigned Goals</h2>
             {goals && goals.length > 0 ? (
               <div className="space-y-4">
                 {goals.map((goal, index) => (
@@ -239,7 +244,7 @@ const PerformanceReviewDetail = () => {
           {/* Self-Assessment */}
           {selfAssessmentDetails && (
             <div className="card">
-              <h2 className="text-xl font-semibold text-gray-900 mb-4">Self-Assessment</h2>
+              <h2 className="text-lg font-bold text-gray-900 uppercase mb-4 pb-2 border-b-2 border-primary-600">Self-Assessment</h2>
               <div className="space-y-4">
                 <div className="flex items-center justify-between p-4 bg-gray-50 rounded-lg">
                   <div>
@@ -305,7 +310,7 @@ const PerformanceReviewDetail = () => {
           {/* Manager Evaluation (placeholder - will be implemented in manager review story) */}
           {review.managerEvaluation && (
             <div className="card">
-              <h2 className="text-xl font-semibold text-gray-900 mb-4">Manager Evaluation</h2>
+              <h2 className="text-lg font-bold text-gray-900 uppercase mb-4 pb-2 border-b-2 border-primary-600">Manager Evaluation</h2>
               <p className="text-gray-600">Manager evaluation data will be displayed here</p>
             </div>
           )}
@@ -314,7 +319,7 @@ const PerformanceReviewDetail = () => {
         <div className="space-y-6">
           {/* Final Rating Form */}
           <div className="card">
-            <h2 className="text-xl font-semibold text-gray-900 mb-4">Final Rating</h2>
+            <h2 className="text-lg font-bold text-gray-900 uppercase mb-4 pb-2 border-b-2 border-primary-600">Final Rating</h2>
             
             <div className="space-y-4">
               <div>
@@ -471,7 +476,7 @@ const PerformanceReviewDetail = () => {
 
           {/* Review Info */}
           <div className="card">
-            <h2 className="text-xl font-semibold text-gray-900 mb-4">Review Information</h2>
+            <h2 className="text-lg font-bold text-gray-900 uppercase mb-4 pb-2 border-b-2 border-primary-600">Review Information</h2>
             <dl className="space-y-3">
               {review.finalizedBy && (
                 <div>

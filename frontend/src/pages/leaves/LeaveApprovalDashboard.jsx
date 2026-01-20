@@ -216,22 +216,42 @@ const LeaveApprovalDashboard = () => {
 
   return (
     <div className="space-y-6">
-      {/* Header */}
-      <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
-        <div>
-          <h1 className="text-3xl font-bold text-gray-900">Leave Approval Dashboard</h1>
-          <p className="text-gray-600 mt-1">Review and manage pending leave requests</p>
+      {/* Enhanced Header */}
+      <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-8">
+        <div className="space-y-1">
+          <h1 className="text-3xl sm:text-4xl font-bold text-gray-900 tracking-tight">Leave Approval Dashboard</h1>
+          <p className="text-gray-600 text-sm sm:text-base">Review and manage pending leave requests</p>
         </div>
-        <div className="flex items-center gap-3">
-          <Select
-            value={filterDepartment}
-            onChange={(e) => setFilterDepartment(e.target.value)}
-            options={[
-              { value: '', label: 'All Departments' },
-              ...departments.map(d => ({ value: d._id, label: d.name }))
-            ]}
-            className="w-48"
-          />
+      </div>
+
+      {/* Enhanced Filters */}
+      <div className="card mb-6 shadow-md hover:shadow-lg transition-shadow duration-200 border-t-4 border-t-primary-500">
+        <div className="flex items-center gap-2 mb-4 pb-3 border-b border-gray-200">
+          <Filter className="h-5 w-5 text-primary-600" />
+          <h3 className="text-lg font-semibold text-gray-900">Filters</h3>
+        </div>
+        <div className="flex items-center gap-4">
+          <div className="flex-1 max-w-xs">
+            <Select
+              label="Filter by Department"
+              value={filterDepartment}
+              onChange={(e) => setFilterDepartment(e.target.value)}
+              options={[
+                { value: '', label: 'All Departments' },
+                ...departments.map(d => ({ value: d._id, label: d.name }))
+              ]}
+            />
+          </div>
+          {filterDepartment && (
+            <Button
+              variant="secondary"
+              size="sm"
+              onClick={() => setFilterDepartment('')}
+              className="mt-6"
+            >
+              Clear Filter
+            </Button>
+          )}
         </div>
       </div>
 
@@ -303,9 +323,9 @@ const LeaveApprovalDashboard = () => {
       )}
 
       {/* Pending Requests Table */}
-      <div className="card">
-        <div className="flex items-center justify-between mb-4">
-          <h2 className="text-lg font-semibold text-gray-900">Pending Requests</h2>
+      <div className="card shadow-md">
+        <div className="flex items-center justify-between mb-4 pb-3 border-b border-gray-200">
+          <h2 className="text-lg font-bold text-gray-900 uppercase">Pending Requests</h2>
           <div className="flex items-center gap-2">
             <button 
               onClick={selectAll}

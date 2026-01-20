@@ -55,32 +55,36 @@ const PerformanceCycleDetail = () => {
 
   return (
     <div>
-      <div className="flex justify-between items-center mb-6">
-        <div className="flex items-center space-x-4">
-          <Link to="/performance/cycles">
-            <Button variant="secondary">
-              <ArrowLeft className="h-4 w-4 mr-2" />
-              Back
+      {/* Professional Header Banner */}
+      <div className="bg-gradient-to-r from-primary-700 to-primary-800 text-white px-6 py-8 mb-6 rounded-lg shadow-lg">
+        <div className="flex items-center justify-between">
+          <div className="flex items-center space-x-4">
+            <Link to="/performance/cycles">
+              <Button variant="secondary" className="bg-white/10 border-white/20 text-white hover:bg-white/20">
+                <ArrowLeft className="h-4 w-4 mr-2" />
+                Back
+              </Button>
+            </Link>
+            <div>
+              <h1 className="text-3xl font-bold mb-2">{cycle.name}</h1>
+              <p className="text-primary-100">{getCycleTypeLabel(cycle.cycleType)} Performance Cycle</p>
+              <p className="text-primary-200 text-sm font-mono mt-1">Cycle ID: {cycle._id?.slice(-8) || id}</p>
+            </div>
+          </div>
+          <Link to={`/performance/cycles/${id}/edit`}>
+            <Button className="bg-white text-primary-700 hover:bg-primary-50">
+              <Edit className="h-4 w-4 mr-2" />
+              Edit
             </Button>
           </Link>
-          <div>
-            <h1 className="text-3xl font-bold text-gray-900">{cycle.name}</h1>
-            <p className="text-gray-600 mt-1">{getCycleTypeLabel(cycle.cycleType)} Performance Cycle</p>
-          </div>
         </div>
-        <Link to={`/performance/cycles/${id}/edit`}>
-          <Button>
-            <Edit className="h-4 w-4 mr-2" />
-            Edit
-          </Button>
-        </Link>
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
         <div className="lg:col-span-2 space-y-6">
           {/* Cycle Information */}
           <div className="card">
-            <h2 className="text-xl font-semibold text-gray-900 mb-4">Cycle Information</h2>
+            <h2 className="text-lg font-bold text-gray-900 uppercase mb-4 pb-2 border-b-2 border-primary-600">Cycle Information</h2>
             <dl className="space-y-3">
               <div>
                 <dt className="text-sm font-medium text-gray-500">Cycle Type</dt>
@@ -105,7 +109,7 @@ const PerformanceCycleDetail = () => {
 
           {/* Workflow Windows */}
           <div className="card">
-            <h2 className="text-xl font-semibold text-gray-900 mb-4">Workflow Windows</h2>
+            <h2 className="text-lg font-bold text-gray-900 uppercase mb-4 pb-2 border-b-2 border-primary-600">Workflow Windows</h2>
             <div className="space-y-4">
               {cycle.workflowWindows?.goalSetting?.enabled && (
                 <div className="border border-gray-200 rounded-lg p-4">
@@ -153,7 +157,7 @@ const PerformanceCycleDetail = () => {
         <div className="space-y-6">
           {/* Details */}
           <div className="card">
-            <h2 className="text-xl font-semibold text-gray-900 mb-4">Details</h2>
+            <h2 className="text-lg font-bold text-gray-900 uppercase mb-4 pb-2 border-b-2 border-primary-600">Details</h2>
             <dl className="space-y-3">
               <div>
                 <dt className="text-sm font-medium text-gray-500">Created By</dt>
@@ -176,7 +180,7 @@ const PerformanceCycleDetail = () => {
 
           {/* Departments */}
           <div className="card">
-            <h2 className="text-xl font-semibold text-gray-900 mb-4">Departments</h2>
+            <h2 className="text-lg font-bold text-gray-900 uppercase mb-4 pb-2 border-b-2 border-primary-600">Departments</h2>
             {cycle.associatedDepartments && cycle.associatedDepartments.length > 0 ? (
               <div className="flex flex-wrap gap-2">
                 {cycle.associatedDepartments.map((dept, idx) => (
@@ -192,7 +196,7 @@ const PerformanceCycleDetail = () => {
 
           {/* Employee Inclusion */}
           <div className="card">
-            <h2 className="text-xl font-semibold text-gray-900 mb-4">Employee Inclusion</h2>
+            <h2 className="text-lg font-bold text-gray-900 uppercase mb-4 pb-2 border-b-2 border-primary-600">Employee Inclusion</h2>
             <dl className="space-y-2">
               <div>
                 <dt className="text-sm font-medium text-gray-500">Include All Active</dt>
@@ -219,7 +223,7 @@ const PerformanceCycleDetail = () => {
 
           {/* Visibility */}
           <div className="card">
-            <h2 className="text-xl font-semibold text-gray-900 mb-4">Visibility</h2>
+            <h2 className="text-lg font-bold text-gray-900 uppercase mb-4 pb-2 border-b-2 border-primary-600">Visibility</h2>
             <div className="space-y-3">
               <div>
                 <dt className="text-sm font-medium text-gray-500 mb-1">Goal Status Visible To</dt>

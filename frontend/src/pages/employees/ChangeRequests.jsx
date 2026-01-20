@@ -144,12 +144,12 @@ const ChangeRequests = () => {
 
   const getStatusBadge = (status) => {
     const styles = {
-      pending: 'bg-yellow-100 text-yellow-800',
-      approved: 'bg-green-100 text-green-800',
-      rejected: 'bg-red-100 text-red-800'
+      pending: 'bg-gradient-to-r from-yellow-100 to-yellow-50 text-yellow-800 border border-yellow-200',
+      approved: 'bg-gradient-to-r from-green-100 to-green-50 text-green-800 border border-green-200',
+      rejected: 'bg-gradient-to-r from-red-100 to-red-50 text-red-800 border border-red-200'
     }
     return (
-      <span className={`px-2 py-1 rounded-full text-xs font-medium ${styles[status] || ''}`}>
+      <span className={`px-3 py-1.5 rounded-full text-xs font-semibold shadow-sm ${styles[status] || ''}`}>
         {status?.charAt(0).toUpperCase() + status?.slice(1)}
       </span>
     )
@@ -167,28 +167,32 @@ const ChangeRequests = () => {
   }
 
   return (
-    <div>
-      <div className="flex justify-between items-center mb-6">
-        <div>
-          <h1 className="text-3xl font-bold text-gray-900">
+    <div className="space-y-6">
+      {/* Enhanced Header */}
+      <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-8">
+        <div className="space-y-1">
+          <h1 className="text-3xl sm:text-4xl font-bold text-gray-900 tracking-tight">
             {isHRorAdmin ? 'Change Requests' : 'My Change Requests'}
           </h1>
-          <p className="text-gray-600 mt-1">
+          <p className="text-gray-600 text-sm sm:text-base">
             {isHRorAdmin 
               ? 'Review and manage employee change requests' 
               : 'Request updates to your personal information'}
           </p>
         </div>
         {!isHRorAdmin && (
-          <Button onClick={() => setShowCreateModal(true)}>
+          <Button 
+            onClick={() => setShowCreateModal(true)}
+            className="bg-gradient-to-r from-primary-600 to-primary-700 hover:from-primary-700 hover:to-primary-800 shadow-md hover:shadow-lg transition-all duration-200"
+          >
             <Plus className="h-4 w-4 mr-2" />
             New Request
           </Button>
         )}
       </div>
 
-      {/* Filters */}
-      <div className="card mb-6">
+      {/* Enhanced Filters */}
+      <div className="card mb-6 shadow-md hover:shadow-lg transition-shadow duration-200 border-t-4 border-t-primary-500">
         <Select
           label="Filter by Status"
           value={statusFilter}
@@ -202,8 +206,8 @@ const ChangeRequests = () => {
         />
       </div>
 
-      {/* Change Requests List */}
-      <div className="card">
+      {/* Enhanced Change Requests List */}
+      <div className="card shadow-md">
         {isLoading ? (
           <div className="flex justify-center py-12">
             <LoadingSpinner />
@@ -211,7 +215,7 @@ const ChangeRequests = () => {
         ) : changeRequests && changeRequests.length > 0 ? (
           <div className="space-y-4">
             {changeRequests.map((request) => (
-              <div key={request?._id || Math.random()} className="border border-gray-200 rounded-lg p-4">
+              <div key={request?._id || Math.random()} className="border-2 border-gray-200 rounded-lg p-5 hover:border-primary-300 hover:shadow-md transition-all duration-200 bg-white">
                 <div className="flex justify-between items-start">
                   <div className="flex-1">
                     <div className="flex items-center space-x-3 mb-2">
@@ -261,6 +265,7 @@ const ChangeRequests = () => {
                         variant="secondary"
                         size="sm"
                         onClick={() => setShowReviewModal(request)}
+                        className="hover:bg-gray-100 transition-all duration-200 shadow-sm hover:shadow"
                       >
                         Review
                       </Button>
@@ -271,13 +276,15 @@ const ChangeRequests = () => {
             ))}
           </div>
         ) : (
-          <div className="text-center py-12">
-            <FileText className="mx-auto h-12 w-12 text-gray-400" />
-            <h3 className="mt-2 text-sm font-medium text-gray-900">No change requests</h3>
-            <p className="mt-1 text-sm text-gray-500">
+          <div className="text-center py-16">
+            <div className="mx-auto h-16 w-16 bg-gray-100 rounded-full flex items-center justify-center mb-4">
+              <FileText className="h-8 w-8 text-gray-400" />
+            </div>
+            <h3 className="mt-2 text-base font-semibold text-gray-900">No change requests</h3>
+            <p className="mt-1 text-sm text-gray-500 max-w-sm mx-auto">
               {isHRorAdmin 
-                ? 'No change requests found' 
-                : 'You haven\'t submitted any change requests yet.'}
+                ? 'No change requests found at the moment.' 
+                : 'You haven\'t submitted any change requests yet. Click "New Request" to get started.'}
             </p>
           </div>
         )}
@@ -521,7 +528,7 @@ const ChangeRequests = () => {
               />
             </div>
 
-            <div className="flex justify-end space-x-3 pt-4">
+            <div className="flex flex-col sm:flex-row justify-end space-y-3 sm:space-y-0 sm:space-x-3 pt-4 border-t border-gray-200">
               <Button
                 type="button"
                 variant="secondary"
@@ -529,10 +536,15 @@ const ChangeRequests = () => {
                   setShowCreateModal(false)
                   setFormData({ field: '', newValue: '', comments: '' })
                 }}
+                className="w-full sm:w-auto hover:bg-gray-100 transition-all duration-200"
               >
                 Cancel
               </Button>
-              <Button type="submit" isLoading={createMutation.isLoading}>
+              <Button 
+                type="submit" 
+                isLoading={createMutation.isLoading}
+                className="w-full sm:w-auto bg-gradient-to-r from-primary-600 to-primary-700 hover:from-primary-700 hover:to-primary-800 shadow-md hover:shadow-lg transition-all duration-200"
+              >
                 Submit Request
               </Button>
             </div>
@@ -584,7 +596,7 @@ const ChangeRequests = () => {
               />
             </div>
 
-            <div className="flex justify-end space-x-3 pt-4">
+            <div className="flex flex-col sm:flex-row justify-end space-y-3 sm:space-y-0 sm:space-x-3 pt-4 border-t border-gray-200">
               <Button
                 type="button"
                 variant="secondary"
@@ -592,6 +604,7 @@ const ChangeRequests = () => {
                   setShowReviewModal(null)
                   setReviewData({ action: 'approve', comments: '' })
                 }}
+                className="w-full sm:w-auto hover:bg-gray-100 transition-all duration-200"
               >
                 Cancel
               </Button>
@@ -600,6 +613,11 @@ const ChangeRequests = () => {
                 isLoading={reviewMutation.isLoading}
                 variant={reviewData.action === 'reject' ? 'danger' : 'primary'}
                 disabled={!showReviewModal?._id}
+                className={`w-full sm:w-auto transition-all duration-200 ${
+                  reviewData.action === 'reject' 
+                    ? 'bg-gradient-to-r from-red-600 to-red-700 hover:from-red-700 hover:to-red-800' 
+                    : 'bg-gradient-to-r from-primary-600 to-primary-700 hover:from-primary-700 hover:to-primary-800'
+                } shadow-md hover:shadow-lg`}
               >
                 {reviewData.action === 'approve' ? 'Approve' : 'Reject'} Request
               </Button>

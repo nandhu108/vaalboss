@@ -114,73 +114,85 @@ const JobOpeningDetail = () => {
 
   return (
     <div>
-      <div className="flex justify-between items-center mb-6">
-        <div className="flex items-center space-x-4">
-          <Link to="/recruitment/jobs">
-            <Button variant="secondary">
-              <ArrowLeft className="h-4 w-4 mr-2" />
-              Back
-            </Button>
-          </Link>
-          <div>
-            <h1 className="text-3xl font-bold text-gray-900">{job.title}</h1>
-            <p className="text-gray-600 mt-1">
-              {job.department?.name} • {job.designation?.name}
-            </p>
+      {/* Professional Header Banner */}
+      <div className="bg-gradient-to-r from-primary-700 to-primary-800 text-white px-6 py-8 mb-6 rounded-lg shadow-lg">
+        <div className="flex items-center justify-between">
+          <div className="flex items-center space-x-4">
+            <Link to="/recruitment/jobs">
+              <Button variant="secondary" className="bg-white/10 border-white/20 text-white hover:bg-white/20">
+                <ArrowLeft className="h-4 w-4 mr-2" />
+                Back
+              </Button>
+            </Link>
+            <div>
+              <h1 className="text-3xl font-bold mb-2">{job.title}</h1>
+              <p className="text-primary-100">
+                {job.department?.name} • {job.designation?.name}
+              </p>
+              <p className="text-primary-200 text-sm font-mono mt-1">Job ID: {job._id?.slice(-8) || id}</p>
+            </div>
           </div>
-        </div>
-        <div className="flex space-x-2">
-          <Button
-            variant="secondary"
-            onClick={() => {
-              setPublishPlatforms(job.publishedTo || {})
-              setShowPublishModal(true)
-            }}
-          >
-            <Globe className="h-4 w-4 mr-2" />
-            Publish Settings
-          </Button>
-          <Button
-            variant="secondary"
-            onClick={() => setShowHistory(true)}
-          >
-            <History className="h-4 w-4 mr-2" />
-            History
-          </Button>
-          <Button
-            variant="secondary"
-            onClick={() => duplicateMutation.mutate()}
-            disabled={duplicateMutation.isLoading}
-          >
-            <Copy className="h-4 w-4 mr-2" />
-            Duplicate
-          </Button>
-          <Link to={`/recruitment/jobs/${id}/edit`}>
-            <Button>
-              <Edit className="h-4 w-4 mr-2" />
-              Edit
+          <div className="flex space-x-2">
+            <Button
+              variant="secondary"
+              onClick={() => {
+                setPublishPlatforms(job.publishedTo || {})
+                setShowPublishModal(true)
+              }}
+              className="bg-white/10 border-white/20 text-white hover:bg-white/20"
+            >
+              <Globe className="h-4 w-4 mr-2" />
+              Publish Settings
             </Button>
-          </Link>
+            <Button
+              variant="secondary"
+              onClick={() => setShowHistory(true)}
+              className="bg-white/10 border-white/20 text-white hover:bg-white/20"
+            >
+              <History className="h-4 w-4 mr-2" />
+              History
+            </Button>
+            <Button
+              variant="secondary"
+              onClick={() => duplicateMutation.mutate()}
+              disabled={duplicateMutation.isLoading}
+              className="bg-white/10 border-white/20 text-white hover:bg-white/20"
+            >
+              <Copy className="h-4 w-4 mr-2" />
+              Duplicate
+            </Button>
+            <Link to={`/recruitment/jobs/${id}/edit`}>
+              <Button className="bg-white text-primary-700 hover:bg-primary-50">
+                <Edit className="h-4 w-4 mr-2" />
+                Edit
+              </Button>
+            </Link>
+          </div>
         </div>
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
         <div className="lg:col-span-2 space-y-6">
+          {/* JOB DESCRIPTION Section */}
           <div className="card">
-            <h2 className="text-xl font-semibold text-gray-900 mb-4">Job Description</h2>
+            <h2 className="text-lg font-bold text-gray-900 uppercase mb-4 pb-2 border-b-2 border-primary-600">
+              Job Description
+            </h2>
             <div className="prose max-w-none">
-              <p className="text-gray-700 whitespace-pre-wrap">{job.description}</p>
+              <p className="text-gray-700 whitespace-pre-wrap leading-relaxed">{job.description}</p>
             </div>
           </div>
 
           {job.requiredSkills && job.requiredSkills.length > 0 && (
             <div className="card">
-              <h2 className="text-xl font-semibold text-gray-900 mb-4">Required Skills</h2>
+              <h2 className="text-lg font-bold text-gray-900 uppercase mb-4 pb-2 border-b-2 border-primary-600">
+                Required Skills
+              </h2>
               <div className="flex flex-wrap gap-2">
                 {job.requiredSkills.map((skill, index) => (
                   <span
                     key={index}
-                    className="px-3 py-1 rounded-full text-sm bg-blue-100 text-blue-800"
+                    className="px-3 py-1.5 rounded-full text-sm font-medium bg-gradient-to-r from-blue-100 to-blue-50 text-blue-800 border border-blue-200"
                   >
                     {skill}
                   </span>
@@ -191,7 +203,9 @@ const JobOpeningDetail = () => {
 
           <div className="card">
             <div className="flex justify-between items-center mb-4">
-              <h2 className="text-xl font-semibold text-gray-900">Candidates</h2>
+              <h2 className="text-lg font-bold text-gray-900 uppercase pb-2 border-b-2 border-primary-600">
+                Candidates
+              </h2>
               <Link to={`/recruitment/jobs/${id}/candidates/new`}>
                 <Button variant="secondary" size="sm">
                   <Plus className="h-4 w-4 mr-2" />
@@ -208,8 +222,11 @@ const JobOpeningDetail = () => {
         </div>
 
         <div className="space-y-6">
+          {/* JOB INFORMATION Section */}
           <div className="card">
-            <h2 className="text-xl font-semibold text-gray-900 mb-4">Details</h2>
+            <h2 className="text-lg font-bold text-gray-900 uppercase mb-4 pb-2 border-b-2 border-primary-600">
+              Job Information
+            </h2>
             <dl className="space-y-3">
               <div>
                 <dt className="text-sm font-medium text-gray-500">Status</dt>
@@ -279,7 +296,9 @@ const JobOpeningDetail = () => {
           </div>
 
           <div className="card">
-            <h2 className="text-xl font-semibold text-gray-900 mb-4">Publish Status</h2>
+            <h2 className="text-lg font-bold text-gray-900 uppercase mb-4 pb-2 border-b-2 border-primary-600">
+              Publish Status
+            </h2>
             <div className="space-y-2">
               {[
                 { key: 'internal', label: 'Internal Portal' },

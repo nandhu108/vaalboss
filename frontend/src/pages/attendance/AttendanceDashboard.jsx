@@ -164,25 +164,31 @@ const AttendanceDashboard = () => {
   ], [])
 
   return (
-    <div>
-      <div className="flex items-center justify-between mb-6">
-        <div>
-          <h1 className="text-3xl font-bold text-gray-900">Attendance Dashboard</h1>
-          <p className="text-gray-600 mt-1">Filter and monitor attendance across employees</p>
+    <div className="space-y-6">
+      {/* Enhanced Header */}
+      <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-8">
+        <div className="space-y-1">
+          <h1 className="text-3xl sm:text-4xl font-bold text-gray-900 tracking-tight">Attendance Dashboard</h1>
+          <p className="text-gray-600 text-sm sm:text-base">Filter and monitor attendance across employees</p>
         </div>
         <div className="flex gap-2">
-          <Button variant="secondary" onClick={() => refetch()}>
+          <Button variant="secondary" onClick={() => refetch()} className="shadow-sm hover:shadow transition-all duration-200">
             <Calendar className="h-4 w-4 mr-2" />
             Refresh
           </Button>
-          <Button onClick={exportReport}>
+          <Button onClick={exportReport} className="bg-gradient-to-r from-primary-600 to-primary-700 hover:from-primary-700 hover:to-primary-800 shadow-md hover:shadow-lg transition-all duration-200">
             <Download className="h-4 w-4 mr-2" />
             Export CSV
           </Button>
         </div>
       </div>
 
-      <div className="card mb-6">
+      {/* Enhanced Filters */}
+      <div className="card mb-6 shadow-md hover:shadow-lg transition-shadow duration-200 border-t-4 border-t-primary-500">
+        <div className="flex items-center gap-2 mb-4 pb-3 border-b border-gray-200">
+          <Calendar className="h-5 w-5 text-primary-600" />
+          <h3 className="text-lg font-semibold text-gray-900">Filters</h3>
+        </div>
         <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
           <div>
             <Input
@@ -257,7 +263,7 @@ const AttendanceDashboard = () => {
         </div>
       </div>
 
-      <div className="card">
+      <div className="card shadow-md">
         <Table
           columns={columns}
           data={records}

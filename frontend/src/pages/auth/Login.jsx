@@ -45,8 +45,23 @@ const Login = () => {
         <div className="bg-white rounded-2xl shadow-2xl p-8 border border-gray-100">
           <form className="space-y-6" onSubmit={handleSubmit}>
             {error && (
-              <div className="bg-red-50 border-l-4 border-red-500 text-red-700 px-4 py-3 rounded-lg flex items-center shadow-sm">
-                <span className="flex-1 font-medium">{error}</span>
+              <div className="bg-red-50 border-l-4 border-red-500 text-red-700 px-4 py-3 rounded-lg shadow-sm">
+                <div className="flex items-start">
+                  <div className="flex-1">
+                    <p className="font-medium mb-1">{error}</p>
+                    {error.includes('Unable to connect') && (
+                      <div className="text-sm text-red-600 mt-2 space-y-1">
+                        <p className="font-semibold">Troubleshooting steps:</p>
+                        <ul className="list-disc list-inside space-y-1 ml-2">
+                          <li>Make sure your backend server is running on localhost:5000</li>
+                          <li>Check your internet connection</li>
+                          <li>Verify the server is running at: {import.meta.env.VITE_API_URL || 'http://localhost:5000/api'}</li>
+                          <li>Try refreshing the page and logging in again</li>
+                        </ul>
+                      </div>
+                    )}
+                  </div>
+                </div>
               </div>
             )}
             

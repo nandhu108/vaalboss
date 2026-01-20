@@ -328,16 +328,16 @@ const MyProfile = () => {
   ]
 
   const InfoRow = ({ label, value, sensitive = false }) => (
-    <div className="py-3 border-b border-gray-100">
-      <dt className="text-sm font-medium text-gray-500">{label}</dt>
-      <dd className="mt-1 text-sm text-gray-900">
+    <div className="py-4 border-b border-gray-100 hover:bg-gray-50 transition-colors duration-150 rounded-md px-2">
+      <dt className="text-sm font-semibold text-gray-600 mb-1">{label}</dt>
+      <dd className="text-sm font-medium text-gray-900">
         {sensitive && !isHRorAdmin ? (
           <span className="flex items-center text-gray-400">
             <Lock className="h-3 w-3 mr-1" />
             Restricted
           </span>
         ) : (
-          value || '-'
+          value || <span className="text-gray-400 italic">Not provided</span>
         )}
       </dd>
     </div>
@@ -354,19 +354,19 @@ const MyProfile = () => {
   }
 
   return (
-    <div className="pb-4 sm:pb-8">
-      {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:justify-between sm:items-center mb-4 sm:mb-6 gap-4">
-        <div>
-          <h1 className="text-2xl sm:text-3xl font-bold text-gray-900">My Profile</h1>
-          <p className="text-gray-600 mt-1 text-sm sm:text-base">
+    <div className="pb-4 sm:pb-8 space-y-6">
+      {/* Enhanced Header */}
+      <div className="flex flex-col sm:flex-row sm:justify-between sm:items-center mb-6 sm:mb-8 gap-4">
+        <div className="space-y-1">
+          <h1 className="text-2xl sm:text-3xl sm:text-4xl font-bold text-gray-900 tracking-tight">My Profile</h1>
+          <p className="text-gray-600 text-sm sm:text-base">
             View your personal and job details
           </p>
         </div>
       </div>
 
-      {/* Profile Header Card */}
-      <div className="card mb-4 sm:mb-6">
+      {/* Enhanced Profile Header Card */}
+      <div className="card mb-4 sm:mb-6 shadow-lg border-t-4 border-t-primary-500 hover:shadow-xl transition-shadow duration-200">
         <div className="flex flex-col sm:flex-row items-center sm:items-start space-y-4 sm:space-y-0 sm:space-x-6">
           <div className="relative flex-shrink-0">
             <div className="h-20 w-20 sm:h-24 sm:w-24 bg-primary-100 rounded-full flex items-center justify-center overflow-hidden">
@@ -426,51 +426,51 @@ const MyProfile = () => {
                 <p className="text-gray-600 text-sm sm:text-base break-words">{employee.email}</p>
               </div>
               <div className="sm:ml-auto">
-                <span className={`px-2 sm:px-3 py-1 rounded-full text-xs sm:text-sm font-medium ${
-                  employee.status === 'active' ? 'bg-green-100 text-green-800' :
-                  employee.status === 'notice_period' ? 'bg-yellow-100 text-yellow-800' :
-                  'bg-red-100 text-red-800'
+                <span className={`px-3 sm:px-4 py-1.5 sm:py-2 rounded-full text-xs sm:text-sm font-semibold shadow-sm ${
+                  employee.status === 'active' ? 'bg-gradient-to-r from-green-100 to-green-50 text-green-800 border border-green-200' :
+                  employee.status === 'notice_period' ? 'bg-gradient-to-r from-yellow-100 to-yellow-50 text-yellow-800 border border-yellow-200' :
+                  'bg-gradient-to-r from-red-100 to-red-50 text-red-800 border border-red-200'
                 }`}>
                   {employee.status?.replace('_', ' ').toUpperCase()}
                 </span>
               </div>
             </div>
-            <div className="mt-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 text-sm">
-              <div>
-                <span className="text-gray-500 block sm:inline">Department:</span>
-                <span className="ml-0 sm:ml-2 font-medium block sm:inline">{employee.department?.name || '-'}</span>
+            <div className="mt-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+              <div className="bg-gray-50 rounded-lg p-3">
+                <span className="text-gray-500 block text-xs mb-1">Department</span>
+                <span className="font-semibold text-gray-900 text-sm">{employee.department?.name || '-'}</span>
               </div>
-              <div>
-                <span className="text-gray-500 block sm:inline">Designation:</span>
-                <span className="ml-0 sm:ml-2 font-medium block sm:inline">{employee.designation?.name || '-'}</span>
+              <div className="bg-gray-50 rounded-lg p-3">
+                <span className="text-gray-500 block text-xs mb-1">Designation</span>
+                <span className="font-semibold text-gray-900 text-sm">{employee.designation?.name || '-'}</span>
               </div>
-              <div>
-                <span className="text-gray-500 block sm:inline">Branch:</span>
-                <span className="ml-0 sm:ml-2 font-medium block sm:inline">{employee.branch?.name || '-'}</span>
+              <div className="bg-gray-50 rounded-lg p-3">
+                <span className="text-gray-500 block text-xs mb-1">Branch</span>
+                <span className="font-semibold text-gray-900 text-sm">{employee.branch?.name || '-'}</span>
               </div>
-              <div>
-                <span className="text-gray-500 block sm:inline">Joining Date:</span>
-                <span className="ml-0 sm:ml-2 font-medium block sm:inline">{formatDate(employee.joiningDate)}</span>
+              <div className="bg-gray-50 rounded-lg p-3">
+                <span className="text-gray-500 block text-xs mb-1">Joining Date</span>
+                <span className="font-semibold text-gray-900 text-sm">{formatDate(employee.joiningDate)}</span>
               </div>
             </div>
           </div>
         </div>
       </div>
 
-      {/* Tabs */}
-      <div className="card">
-        <div className="border-b border-gray-200 overflow-x-auto">
-          <nav className="flex space-x-4 sm:space-x-8 min-w-max sm:min-w-0" aria-label="Tabs">
+      {/* Enhanced Tabs */}
+      <div className="card shadow-lg">
+        <div className="border-b-2 border-gray-200 bg-gradient-to-r from-gray-50 to-transparent overflow-x-auto">
+          <nav className="flex space-x-1 sm:space-x-4 min-w-max sm:min-w-0 scrollbar-thin" aria-label="Tabs">
             {tabs.map((tab) => {
               const Icon = tab.icon
               return (
                 <button
                   key={tab.id}
                   onClick={() => setActiveTab(tab.id)}
-                  className={`py-3 sm:py-4 px-2 sm:px-1 border-b-2 font-medium text-xs sm:text-sm flex items-center space-x-1 sm:space-x-2 whitespace-nowrap min-h-[44px] ${
+                  className={`py-3 sm:py-4 px-3 sm:px-4 border-b-2 font-semibold text-xs sm:text-sm flex items-center space-x-2 whitespace-nowrap min-h-[44px] transition-all duration-200 ${
                     activeTab === tab.id
-                      ? 'border-primary-500 text-primary-600'
-                      : 'border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300 active:text-primary-600'
+                      ? 'border-primary-500 text-primary-600 bg-primary-50'
+                      : 'border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300 hover:bg-gray-50 active:text-primary-600'
                   }`}
                 >
                   <Icon className="h-3.5 w-3.5 sm:h-4 sm:w-4 flex-shrink-0" />

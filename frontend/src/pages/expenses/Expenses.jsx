@@ -299,63 +299,116 @@ const Expenses = () => {
       </div>
 
       {selectedClaim && (
-        <Modal isOpen={true} onClose={() => setSelectedClaim(null)} title="Expense Claim Details" size="large">
-          <div className="space-y-3">
-            <div className="flex justify-between">
-              <div>
-                <div className="text-lg font-semibold">{selectedClaim.title}</div>
-                <div className="text-sm text-gray-600">{selectedClaim.purpose}</div>
+        <Modal isOpen={true} onClose={() => setSelectedClaim(null)} title="" size="large">
+          <div className="space-y-0">
+            {/* Professional Header Banner */}
+            <div className="bg-gradient-to-r from-primary-700 to-primary-800 text-white px-6 py-6 -mx-6 -mt-6 mb-6 rounded-t-lg">
+              <div className="flex items-center justify-between">
+                <div>
+                  <h1 className="text-2xl font-bold mb-1">Expense Claim Details</h1>
+                  <p className="text-primary-100 text-sm">{selectedClaim.title}</p>
+                  <p className="text-primary-200 text-xs font-mono mt-1">Claim ID: {selectedClaim._id?.slice(-8)}</p>
+                </div>
+                <div className="text-right">
+                  <div className="text-primary-100 text-sm mb-1">Total Amount</div>
+                  <div className="text-2xl font-bold">₹{(selectedClaim.totalAmount || 0).toLocaleString('en-IN')}</div>
+                </div>
               </div>
-              <span className={`px-3 py-1 rounded-full text-sm ${
-                selectedClaim.status === 'approved' ? 'bg-green-50 text-green-700' :
-                selectedClaim.status === 'rejected' ? 'bg-red-50 text-red-700' :
-                selectedClaim.status === 'draft' ? 'bg-gray-50 text-gray-700' :
-                'bg-amber-50 text-amber-700'
-              }`}>{selectedClaim.status}</span>
             </div>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-2 text-sm text-gray-700">
-              <div>Trip Type: <span className="font-medium capitalize">{selectedClaim.tripType}</span></div>
-              <div>Dates: {selectedClaim.startDate ? new Date(selectedClaim.startDate).toLocaleDateString() : '—'} - {selectedClaim.endDate ? new Date(selectedClaim.endDate).toLocaleDateString() : '—'}</div>
-              <div>Cost Center: {selectedClaim.costCenter || '—'}</div>
-              <div>Total: ₹{(selectedClaim.totalAmount || 0).toLocaleString('en-IN')}</div>
+
+            {/* EXPENSE INFORMATION Section */}
+            <div className="mb-6">
+              <h2 className="text-lg font-bold text-gray-900 uppercase mb-4 pb-2 border-b-2 border-primary-600">
+                Expense Information
+              </h2>
+              <div className="bg-white space-y-0">
+                <DetailRow label="Purpose" value={selectedClaim.purpose || 'N/A'} />
+                <DetailRow label="Trip Type" value={selectedClaim.tripType ? selectedClaim.tripType.charAt(0).toUpperCase() + selectedClaim.tripType.slice(1) : 'N/A'} />
+                <DetailRow 
+                  label="Status" 
+                  value={
+                    <span className={`px-3 py-1 rounded-full text-sm font-medium inline-block ${
+                      selectedClaim.status === 'approved' ? 'bg-green-100 text-green-800' :
+                      selectedClaim.status === 'rejected' ? 'bg-red-100 text-red-800' :
+                      selectedClaim.status === 'draft' ? 'bg-gray-100 text-gray-800' :
+                      'bg-amber-100 text-amber-800'
+                    }`}>
+                      {selectedClaim.status?.charAt(0).toUpperCase() + selectedClaim.status?.slice(1)}
+                    </span>
+                  } 
+                />
+                <DetailRow 
+                  label="Dates" 
+                  value={
+                    selectedClaim.startDate && selectedClaim.endDate
+                      ? `${new Date(selectedClaim.startDate).toLocaleDateString()} - ${new Date(selectedClaim.endDate).toLocaleDateString()}`
+                      : 'N/A'
+                  } 
+                />
+                <DetailRow label="Cost Center" value={selectedClaim.costCenter || 'N/A'} />
+              </div>
             </div>
-            <div>
-              <div className="font-semibold text-gray-900 mb-2">Items</div>
-              <div className="space-y-2">
-                {(selectedClaim.items || []).map((it, i) => (
-                  <div key={i} className="border border-gray-200 rounded-lg p-2 text-sm">
-                    <div className="flex justify-between">
-                      <div className="font-semibold text-gray-800">{it.category} {it.subCategory ? `• ${it.subCategory}` : ''}</div>
-                      <div className="font-medium text-gray-900">₹{(it.amount || 0).toLocaleString('en-IN')}</div>
+
+            {/* EXPENSE ITEMS Section */}
+            {selectedClaim.items && selectedClaim.items.length > 0 && (
+              <div className="mb-6">
+                <h2 className="text-lg font-bold text-gray-900 uppercase mb-4 pb-2 border-b-2 border-primary-600">
+                  Expense Items
+                </h2>
+                <div className="bg-white space-y-2">
+                  {selectedClaim.items.map((it, i) => (
+                    <div key={i} className="border border-gray-200 rounded-lg p-3 hover:bg-gray-50 transition-colors">
+                      <div className="flex justify-between items-center mb-2">
+                        <div className="font-semibold text-gray-900">{it.category} {it.subCategory ? `• ${it.subCategory}` : ''}</div>
+                        <div className="font-bold text-gray-900 text-lg">₹{(it.amount || 0).toLocaleString('en-IN')}</div>
+                      </div>
+                      {it.expenseDate && (
+                        <div className="text-sm text-gray-600 mb-1">Date: {new Date(it.expenseDate).toLocaleDateString()}</div>
+                      )}
+                      {it.notes && (
+                        <div className="text-sm text-gray-600 bg-gray-50 p-2 rounded mt-2">{it.notes}</div>
+                      )}
                     </div>
-                    <div className="text-gray-600">{it.expenseDate ? new Date(it.expenseDate).toLocaleDateString() : ''}</div>
-                    {it.notes && <div className="text-gray-600">{it.notes}</div>}
-                  </div>
-                ))}
+                  ))}
+                </div>
               </div>
-            </div>
-            <div>
-              <div className="font-semibold text-gray-900 mb-2">Attachments</div>
-              <div className="flex flex-wrap gap-2">
-                {(selectedClaim.attachments || []).map((att, idx) => (
-                  <a key={idx} href={att.url} target="_blank" rel="noopener noreferrer" className="btn btn-secondary btn-sm inline-flex items-center">
-                    <UploadCloud className="h-4 w-4 mr-1" /> {att.name}
-                  </a>
-                ))}
-                {(!selectedClaim.attachments || selectedClaim.attachments.length === 0) && (
-                  <div className="text-sm text-gray-500">No attachments</div>
-                )}
+            )}
+
+            {/* ATTACHMENTS Section */}
+            {selectedClaim.attachments && selectedClaim.attachments.length > 0 && (
+              <div className="mb-6">
+                <h2 className="text-lg font-bold text-gray-900 uppercase mb-4 pb-2 border-b-2 border-primary-600">
+                  Attachments
+                </h2>
+                <div className="bg-white space-y-2">
+                  {selectedClaim.attachments.map((att, idx) => (
+                    <a 
+                      key={idx} 
+                      href={att.url} 
+                      target="_blank" 
+                      rel="noopener noreferrer" 
+                      className="flex items-center gap-3 p-3 bg-gray-50 rounded-lg hover:bg-primary-50 hover:border-primary-200 border border-gray-200 transition-all group"
+                    >
+                      <UploadCloud className="h-5 w-5 text-gray-400 group-hover:text-primary-600 transition-colors" />
+                      <span className="text-sm font-medium text-gray-700 group-hover:text-primary-700">{att.name}</span>
+                    </a>
+                  ))}
+                </div>
               </div>
-            </div>
-          </div>
-          <div className="mt-3 text-xs text-gray-500 flex items-center gap-1">
-            <CheckCircle2 className="h-4 w-4" /> Status changes handled by HR/Approver
+            )}
           </div>
         </Modal>
       )}
     </div>
   )
 }
+
+const DetailRow = ({ label, value }) => (
+  <div className="flex justify-between items-center py-3 px-1 border-b border-gray-200 hover:bg-gray-50 transition-colors">
+    <span className="text-gray-600 font-medium text-sm">{label}:</span>
+    <span className="text-gray-900 font-semibold text-right max-w-md">{value}</span>
+  </div>
+)
 
 export default Expenses
 

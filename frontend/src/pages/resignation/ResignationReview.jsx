@@ -153,45 +153,52 @@ const ResignationReview = () => {
 
   return (
     <div>
-      <div className="flex justify-between items-center mb-6">
-        <div className="flex items-center space-x-4">
-          <Link to="/resignations">
-            <Button variant="secondary">
-              <ArrowLeft className="h-4 w-4 mr-2" />
-              Back
-            </Button>
-          </Link>
-          <div>
-            <h1 className="text-3xl font-bold text-gray-900">
-              {employee?.firstName} {employee?.lastName}
-            </h1>
-            <p className="text-gray-600 mt-1">Resignation Review</p>
+      {/* Professional Header Banner */}
+      <div className="bg-gradient-to-r from-primary-700 to-primary-800 text-white px-6 py-8 mb-6 rounded-lg shadow-lg">
+        <div className="flex items-center justify-between">
+          <div className="flex items-center space-x-4">
+            <Link to="/resignations">
+              <Button variant="secondary" className="bg-white/10 border-white/20 text-white hover:bg-white/20">
+                <ArrowLeft className="h-4 w-4 mr-2" />
+                Back
+              </Button>
+            </Link>
+            <div>
+              <h1 className="text-3xl font-bold mb-2">
+                {employee?.firstName} {employee?.lastName}
+              </h1>
+              <p className="text-primary-100">Resignation Review</p>
+              <p className="text-primary-200 text-sm font-mono mt-1">Employee ID: {employee?.employeeId}</p>
+            </div>
           </div>
+          {canProcess && (
+            <div className="flex space-x-3">
+              <Button
+                variant="secondary"
+                onClick={() => setShowClarificationModal(true)}
+                className="bg-white/10 border-white/20 text-white hover:bg-white/20"
+              >
+                <MessageSquare className="h-4 w-4 mr-2" />
+                Request Clarification
+              </Button>
+              <Button
+                variant="secondary"
+                onClick={() => setShowRejectModal(true)}
+                className="bg-white/10 border-white/20 text-white hover:bg-white/20"
+              >
+                <X className="h-4 w-4 mr-2" />
+                Reject
+              </Button>
+              <Button
+                onClick={() => setShowApproveModal(true)}
+                className="bg-white text-primary-700 hover:bg-primary-50"
+              >
+                <CheckCircle className="h-4 w-4 mr-2" />
+                Approve
+              </Button>
+            </div>
+          )}
         </div>
-        {canProcess && (
-          <div className="flex space-x-3">
-            <Button
-              variant="secondary"
-              onClick={() => setShowClarificationModal(true)}
-            >
-              <MessageSquare className="h-4 w-4 mr-2" />
-              Request Clarification
-            </Button>
-            <Button
-              variant="secondary"
-              onClick={() => setShowRejectModal(true)}
-            >
-              <X className="h-4 w-4 mr-2" />
-              Reject
-            </Button>
-            <Button
-              onClick={() => setShowApproveModal(true)}
-            >
-              <CheckCircle className="h-4 w-4 mr-2" />
-              Approve
-            </Button>
-          </div>
-        )}
       </div>
 
       {/* Status Badge */}
@@ -217,7 +224,7 @@ const ResignationReview = () => {
         <div className="lg:col-span-2 space-y-6">
           {/* Employee Details */}
           <div className="card">
-            <h2 className="text-xl font-semibold text-gray-900 mb-4">Employee Details</h2>
+            <h2 className="text-lg font-bold text-gray-900 uppercase mb-4 pb-2 border-b-2 border-primary-600">Employee Details</h2>
             <dl className="grid grid-cols-2 gap-4">
               <div>
                 <dt className="text-sm font-medium text-gray-500">Employee ID</dt>
@@ -252,7 +259,7 @@ const ResignationReview = () => {
 
           {/* Resignation Details */}
           <div className="card">
-            <h2 className="text-xl font-semibold text-gray-900 mb-4">Resignation Details</h2>
+            <h2 className="text-lg font-bold text-gray-900 uppercase mb-4 pb-2 border-b-2 border-primary-600">Resignation Details</h2>
             <dl className="space-y-3">
               <div>
                 <dt className="text-sm font-medium text-gray-500">Tentative Last Working Date</dt>
@@ -290,7 +297,7 @@ const ResignationReview = () => {
 
           {/* Notice Period Calculation */}
           <div className="card">
-            <h2 className="text-xl font-semibold text-gray-900 mb-4">Notice Period</h2>
+            <h2 className="text-lg font-bold text-gray-900 uppercase mb-4 pb-2 border-b-2 border-primary-600">Notice Period</h2>
             <dl className="grid grid-cols-2 gap-4">
               <div>
                 <dt className="text-sm font-medium text-gray-500">Required Notice Period</dt>
@@ -317,7 +324,7 @@ const ResignationReview = () => {
 
           {/* Leave Balance */}
           <div className="card">
-            <h2 className="text-xl font-semibold text-gray-900 mb-4">Leave Balance</h2>
+            <h2 className="text-lg font-bold text-gray-900 uppercase mb-4 pb-2 border-b-2 border-primary-600">Leave Balance</h2>
             {leaveBalance && leaveBalance.length > 0 ? (
               <div className="overflow-x-auto">
                 <table className="min-w-full divide-y divide-gray-200">
@@ -355,7 +362,7 @@ const ResignationReview = () => {
 
           {/* Asset Assignments */}
           <div className="card">
-            <h2 className="text-xl font-semibold text-gray-900 mb-4">Asset Assignments</h2>
+            <h2 className="text-lg font-bold text-gray-900 uppercase mb-4 pb-2 border-b-2 border-primary-600">Asset Assignments</h2>
             {assets && assets.length > 0 ? (
               <div className="space-y-3">
                 {assets.map((asset) => (
@@ -380,7 +387,7 @@ const ResignationReview = () => {
           {/* Previous Resignations */}
           {previousResignations && previousResignations.length > 0 && (
             <div className="card">
-              <h2 className="text-xl font-semibold text-gray-900 mb-4">Previous Resignations</h2>
+              <h2 className="text-lg font-bold text-gray-900 uppercase mb-4 pb-2 border-b-2 border-primary-600">Previous Resignations</h2>
               <div className="space-y-3">
                 {previousResignations.map((prev) => (
                   <div key={prev._id} className="p-3 bg-gray-50 rounded-lg">
@@ -406,7 +413,7 @@ const ResignationReview = () => {
           {/* Audit Log */}
           {resignation.auditLog && resignation.auditLog.length > 0 && (
             <div className="card">
-              <h2 className="text-xl font-semibold text-gray-900 mb-4">Audit Log</h2>
+              <h2 className="text-lg font-bold text-gray-900 uppercase mb-4 pb-2 border-b-2 border-primary-600">Audit Log</h2>
               <div className="space-y-3">
                 {resignation.auditLog.map((log, idx) => (
                   <div key={idx} className="p-3 bg-gray-50 rounded-lg">
@@ -433,7 +440,7 @@ const ResignationReview = () => {
           {/* Quick Actions */}
           {canProcess && (
             <div className="card">
-              <h2 className="text-xl font-semibold text-gray-900 mb-4">Quick Actions</h2>
+              <h2 className="text-lg font-bold text-gray-900 uppercase mb-4 pb-2 border-b-2 border-primary-600">Quick Actions</h2>
               <div className="space-y-3">
                 <Button
                   onClick={() => setShowApproveModal(true)}
@@ -465,7 +472,7 @@ const ResignationReview = () => {
           {/* Exit Checklist Link */}
           {resignation.status === 'approved' && (
             <div className="card">
-              <h2 className="text-xl font-semibold text-gray-900 mb-4">Exit Checklist</h2>
+              <h2 className="text-lg font-bold text-gray-900 uppercase mb-4 pb-2 border-b-2 border-primary-600">Exit Checklist</h2>
               <p className="text-sm text-gray-600 mb-4">
                 Exit checklist has been generated. Manage checklist items to complete the exit process.
               </p>

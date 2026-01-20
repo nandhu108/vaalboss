@@ -94,13 +94,13 @@ const Grievances = () => {
 
   const getStatusBadge = (status) => {
     const styles = {
-      open: 'bg-yellow-100 text-yellow-800',
-      in_progress: 'bg-blue-100 text-blue-800',
-      resolved: 'bg-green-100 text-green-800',
-      closed: 'bg-gray-100 text-gray-800'
+      open: 'bg-gradient-to-r from-yellow-100 to-yellow-50 text-yellow-800 border border-yellow-200',
+      in_progress: 'bg-gradient-to-r from-blue-100 to-blue-50 text-blue-800 border border-blue-200',
+      resolved: 'bg-gradient-to-r from-green-100 to-green-50 text-green-800 border border-green-200',
+      closed: 'bg-gradient-to-r from-gray-100 to-gray-50 text-gray-800 border border-gray-200'
     }
     return (
-      <span className={`px-2 py-1 rounded-full text-xs font-medium ${styles[status] || ''}`}>
+      <span className={`px-3 py-1.5 rounded-full text-xs font-semibold shadow-sm ${styles[status] || ''}`}>
         {status?.charAt(0).toUpperCase() + status?.slice(1).replace('_', ' ')}
       </span>
     )
@@ -108,41 +108,49 @@ const Grievances = () => {
 
   const getPriorityBadge = (priority) => {
     const styles = {
-      low: 'bg-gray-100 text-gray-800',
-      medium: 'bg-blue-100 text-blue-800',
-      high: 'bg-orange-100 text-orange-800',
-      urgent: 'bg-red-100 text-red-800'
+      low: 'bg-gradient-to-r from-gray-100 to-gray-50 text-gray-800 border border-gray-200',
+      medium: 'bg-gradient-to-r from-blue-100 to-blue-50 text-blue-800 border border-blue-200',
+      high: 'bg-gradient-to-r from-orange-100 to-orange-50 text-orange-800 border border-orange-200',
+      urgent: 'bg-gradient-to-r from-red-100 to-red-50 text-red-800 border border-red-200'
     }
     return (
-      <span className={`px-2 py-1 rounded-full text-xs font-medium ${styles[priority] || ''}`}>
+      <span className={`px-3 py-1.5 rounded-full text-xs font-semibold shadow-sm ${styles[priority] || ''}`}>
         {priority?.charAt(0).toUpperCase() + priority?.slice(1)}
       </span>
     )
   }
 
   return (
-    <div>
-      <div className="flex justify-between items-center mb-6">
-        <div>
-          <h1 className="text-3xl font-bold text-gray-900">
+    <div className="space-y-6">
+      {/* Enhanced Header */}
+      <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-8">
+        <div className="space-y-1">
+          <h1 className="text-3xl sm:text-4xl font-bold text-gray-900 tracking-tight">
             {isHR || isAdmin ? 'Grievance Management' : 'My Grievances'}
           </h1>
-          <p className="text-gray-600 mt-1">
+          <p className="text-gray-600 text-sm sm:text-base">
             {isHR || isAdmin 
               ? 'Manage and resolve employee grievances' 
               : 'Submit and track your grievances'}
           </p>
         </div>
         {!isHR && !isAdmin && (
-          <Button onClick={() => setShowCreateModal(true)}>
+          <Button 
+            onClick={() => setShowCreateModal(true)}
+            className="bg-gradient-to-r from-primary-600 to-primary-700 hover:from-primary-700 hover:to-primary-800 shadow-md hover:shadow-lg transition-all duration-200"
+          >
             <Plus className="h-4 w-4 mr-2" />
             Submit Grievance
           </Button>
         )}
       </div>
 
-      {/* Filters */}
-      <div className="card mb-6">
+      {/* Enhanced Filters */}
+      <div className="card mb-6 shadow-md hover:shadow-lg transition-shadow duration-200 border-t-4 border-t-primary-500">
+        <div className="flex items-center gap-2 mb-4 pb-3 border-b border-gray-200">
+          <Filter className="h-5 w-5 text-primary-600" />
+          <h3 className="text-lg font-semibold text-gray-900">Filters</h3>
+        </div>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           <Select
             label="Filter by Status"
@@ -169,10 +177,25 @@ const Grievances = () => {
             ]}
           />
         </div>
+        {(statusFilter || priorityFilter) && (
+          <div className="mt-4 pt-4 border-t border-gray-200">
+            <Button
+              variant="secondary"
+              size="sm"
+              onClick={() => {
+                setStatusFilter('')
+                setPriorityFilter('')
+              }}
+              className="text-sm"
+            >
+              Clear Filters
+            </Button>
+          </div>
+        )}
       </div>
 
-      {/* Grievances List */}
-      <div className="card">
+      {/* Enhanced Grievances List */}
+      <div className="card shadow-md">
         {isLoading ? (
           <div className="flex justify-center py-12">
             <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-primary-600"></div>
@@ -180,39 +203,45 @@ const Grievances = () => {
         ) : grievances && grievances.length > 0 ? (
           <div className="space-y-4">
             {grievances.map((grievance) => (
-              <div key={grievance._id} className="border border-gray-200 rounded-lg p-4 hover:shadow-md transition-shadow">
+              <div key={grievance._id} className="border-2 border-gray-200 rounded-lg p-5 hover:border-primary-300 hover:shadow-md transition-all duration-200 bg-white">
                 <div className="flex justify-between items-start">
                   <div className="flex-1">
-                    <div className="flex items-center gap-3 mb-2">
-                      <h3 className="text-lg font-semibold text-gray-900">{grievance.subject}</h3>
+                    <div className="flex items-center gap-3 mb-3 flex-wrap">
+                      <h3 className="text-lg font-bold text-gray-900">{grievance.subject}</h3>
                       {getStatusBadge(grievance.status)}
                       {getPriorityBadge(grievance.priority)}
                     </div>
                     
                     {isHR || isAdmin ? (
                       <p className="text-sm text-gray-600 mb-2">
-                        <span className="font-medium">Employee:</span> {grievance.employee?.firstName} {grievance.employee?.lastName} ({grievance.employee?.employeeId})
+                        <span className="font-semibold">Employee:</span> {grievance.employee?.firstName} {grievance.employee?.lastName} ({grievance.employee?.employeeId})
                       </p>
                     ) : null}
 
                     {grievance.category && (
                       <p className="text-sm text-gray-600 mb-2">
-                        <span className="font-medium">Category:</span> {grievance.category}
+                        <span className="font-semibold">Category:</span> {grievance.category}
                       </p>
                     )}
 
-                    <p className="text-sm text-gray-700 mb-3">{grievance.description}</p>
+                    <p className="text-sm text-gray-700 mb-3 leading-relaxed">{grievance.description}</p>
 
-                    <div className="flex items-center gap-4 text-xs text-gray-500">
-                      <span>Submitted: {format(new Date(grievance.createdAt), 'MMM dd, yyyy')}</span>
+                    <div className="flex items-center gap-4 text-xs text-gray-500 mb-3">
+                      <span className="flex items-center gap-1">
+                        <Clock className="h-3 w-3" />
+                        Submitted: {format(new Date(grievance.createdAt), 'MMM dd, yyyy')}
+                      </span>
                       {grievance.resolvedAt && (
-                        <span>Resolved: {format(new Date(grievance.resolvedAt), 'MMM dd, yyyy')}</span>
+                        <span className="flex items-center gap-1">
+                          <CheckCircle className="h-3 w-3" />
+                          Resolved: {format(new Date(grievance.resolvedAt), 'MMM dd, yyyy')}
+                        </span>
                       )}
                     </div>
 
                     {grievance.resolution && (
-                      <div className="mt-3 p-3 bg-green-50 rounded-lg">
-                        <p className="text-sm font-medium text-green-800 mb-1">Resolution:</p>
+                      <div className="mt-3 p-4 bg-gradient-to-r from-green-50 to-green-100 rounded-lg border border-green-200">
+                        <p className="text-sm font-semibold text-green-800 mb-1">Resolution:</p>
                         <p className="text-sm text-green-700">{grievance.resolution}</p>
                       </div>
                     )}
@@ -227,6 +256,7 @@ const Grievances = () => {
                           setShowStatusModal(grievance)
                           setStatusData({ status: grievance.status, resolution: '' })
                         }}
+                        className="hover:bg-gray-100 transition-all duration-200 shadow-sm hover:shadow"
                       >
                         Update Status
                       </Button>
@@ -237,13 +267,15 @@ const Grievances = () => {
             ))}
           </div>
         ) : (
-          <div className="text-center py-12">
-            <AlertCircle className="mx-auto h-12 w-12 text-gray-400" />
-            <h3 className="mt-2 text-sm font-medium text-gray-900">No grievances found</h3>
-            <p className="mt-1 text-sm text-gray-500">
+          <div className="text-center py-16">
+            <div className="mx-auto h-16 w-16 bg-gray-100 rounded-full flex items-center justify-center mb-4">
+              <AlertCircle className="h-8 w-8 text-gray-400" />
+            </div>
+            <h3 className="mt-2 text-base font-semibold text-gray-900">No grievances found</h3>
+            <p className="mt-1 text-sm text-gray-500 max-w-sm mx-auto">
               {isHR || isAdmin 
-                ? 'No grievances to display' 
-                : 'You haven\'t submitted any grievances yet.'}
+                ? 'No grievances to display at the moment.' 
+                : 'You haven\'t submitted any grievances yet. Click "Submit Grievance" to get started.'}
             </p>
           </div>
         )}

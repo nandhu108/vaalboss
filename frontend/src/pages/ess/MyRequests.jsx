@@ -659,96 +659,132 @@ const RequestDetailModal = ({
   const statusBadge = getStatusBadge(request.status)
 
   return (
-    <Modal isOpen={true} onClose={onClose} title="Request Details" size="large">
-      <div className="space-y-6">
-        {/* Header */}
-        <div className="flex items-start justify-between pb-4 border-b">
-          <div>
-            <div className="flex items-center gap-3 mb-2">
-              <h2 className="text-xl font-bold text-gray-900">{request.title}</h2>
-              <span className={`${statusBadge.bg} ${statusBadge.text} px-3 py-1 rounded-full text-sm font-medium`}>
-                {statusBadge.label}
-              </span>
+    <Modal isOpen={true} onClose={onClose} title="" size="large">
+      <div className="space-y-0">
+        {/* Professional Header Banner */}
+        <div className="bg-gradient-to-r from-primary-700 to-primary-800 text-white px-6 py-6 -mx-6 -mt-6 mb-6 rounded-t-lg">
+          <div className="flex items-center justify-between">
+            <div>
+              <h1 className="text-2xl font-bold mb-1">HRMS Request Details</h1>
+              <p className="text-primary-100 text-sm font-mono">Request ID: {request.requestId}</p>
             </div>
-            <p className="text-sm text-gray-500 font-mono">{request.requestId}</p>
-          </div>
-          <div className="flex items-center gap-2">
-            <Button variant="outline" size="sm" onClick={onDownload}>
-              <Download className="w-4 h-4 mr-1" />
-              PDF
-            </Button>
-            {canCancel && (
-              <Button variant="outline" size="sm" onClick={onCancel} disabled={cancelling}>
-                <Trash2 className="w-4 h-4 mr-1" />
-                Cancel
+            <div className="flex items-center gap-2">
+              <Button 
+                variant="outline" 
+                size="sm" 
+                onClick={onDownload}
+                className="bg-white/10 border-white/20 text-white hover:bg-white/20"
+              >
+                <Download className="w-4 h-4 mr-1" />
+                PDF
               </Button>
+              {canCancel && (
+                <Button 
+                  variant="outline" 
+                  size="sm" 
+                  onClick={onCancel} 
+                  disabled={cancelling}
+                  className="bg-white/10 border-white/20 text-white hover:bg-white/20"
+                >
+                  <Trash2 className="w-4 h-4 mr-1" />
+                  Cancel
+                </Button>
+              )}
+              {canReopen && (
+                <Button 
+                  variant="outline" 
+                  size="sm" 
+                  onClick={onReopen} 
+                  disabled={reopening}
+                  className="bg-white/10 border-white/20 text-white hover:bg-white/20"
+                >
+                  <RotateCcw className="w-4 h-4 mr-1" />
+                  Re-open
+                </Button>
+              )}
+            </div>
+          </div>
+        </div>
+
+        {/* REQUEST INFORMATION Section */}
+        <div className="mb-6">
+          <h2 className="text-lg font-bold text-gray-900 uppercase mb-4 pb-2 border-b-2 border-primary-600">
+            Request Information
+          </h2>
+          <div className="bg-white space-y-0">
+            <DetailRow label="Title" value={request.title || 'N/A'} />
+            <DetailRow label="Type" value={request.typeLabel || 'N/A'} />
+            <DetailRow 
+              label="Status" 
+              value={
+                <span className={`${statusBadge.bg} ${statusBadge.text} px-3 py-1 rounded-full text-sm font-medium inline-block`}>
+                  {statusBadge.label}
+                </span>
+              } 
+            />
+            <DetailRow label="Submitted" value={moment(request.submissionDate).format('MMM D, YYYY h:mm A')} />
+            {request.resolutionDate && (
+              <DetailRow label="Resolved" value={moment(request.resolutionDate).format('MMM D, YYYY h:mm A')} />
             )}
-            {canReopen && (
-              <Button variant="outline" size="sm" onClick={onReopen} disabled={reopening}>
-                <RotateCcw className="w-4 h-4 mr-1" />
-                Re-open
-              </Button>
+            {request.approver && (
+              <DetailRow label="Approver" value={request.approver} />
             )}
           </div>
         </div>
 
-        {/* Details */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-          <DetailRow label="Type" value={request.typeLabel} />
-          <DetailRow label="Status" value={statusBadge.label} />
-          <DetailRow label="Submitted" value={moment(request.submissionDate).format('MMM D, YYYY h:mm A')} />
-          {request.resolutionDate && (
-            <DetailRow label="Resolved" value={moment(request.resolutionDate).format('MMM D, YYYY h:mm A')} />
-          )}
-          {request.approver && (
-            <DetailRow label="Approver" value={request.approver} />
-          )}
-        </div>
+        {/* REQUEST DETAILS Section */}
+        {Object.keys(request.details || {}).length > 0 && (
+          <div className="mb-6">
+            <h2 className="text-lg font-bold text-gray-900 uppercase mb-4 pb-2 border-b-2 border-primary-600">
+              Request Details
+            </h2>
+            <div className="bg-white space-y-0">
+              {Object.entries(request.details || {}).map(([key, value]) => {
+                if (value === null || value === undefined || value === '') return null
+                
+                let displayValue = value
+                if (moment.isMoment(value) || value instanceof Date) {
+                  displayValue = moment(value).format('MMM D, YYYY h:mm A')
+                } else if (typeof value === 'object' && !Array.isArray(value)) {
+                  displayValue = JSON.stringify(value, null, 2)
+                } else if (Array.isArray(value)) {
+                  displayValue = value.length > 0 ? value.join(', ') : 'None'
+                } else if (typeof value === 'boolean') {
+                  displayValue = value ? 'Yes' : 'No'
+                }
 
-        {/* Request-Specific Details */}
-        <div className="bg-gray-50 rounded-lg p-4">
-          <h3 className="font-semibold text-gray-900 mb-3">Request Information</h3>
-          <div className="space-y-2 text-sm">
-            {Object.entries(request.details || {}).map(([key, value]) => {
-              if (value === null || value === undefined || value === '') return null
-              
-              let displayValue = value
-              if (moment.isMoment(value) || value instanceof Date) {
-                displayValue = moment(value).format('MMM D, YYYY h:mm A')
-              } else if (typeof value === 'object' && !Array.isArray(value)) {
-                displayValue = JSON.stringify(value, null, 2)
-              } else if (Array.isArray(value)) {
-                displayValue = value.length > 0 ? `${value.length} item(s)` : 'None'
-              }
-
-              return (
-                <div key={key} className="flex justify-between">
-                  <span className="text-gray-600 capitalize">{key.replace(/([A-Z])/g, ' $1').trim()}:</span>
-                  <span className="text-gray-900 font-medium text-right max-w-md">{String(displayValue)}</span>
-                </div>
-              )
-            })}
+                return (
+                  <DetailRow 
+                    key={key} 
+                    label={key.replace(/([A-Z])/g, ' $1').trim().replace(/^\w/, c => c.toUpperCase())} 
+                    value={String(displayValue)} 
+                  />
+                )
+              })}
+            </div>
           </div>
-        </div>
+        )}
 
-        {/* Timeline */}
+        {/* Timeline Section */}
         {request.timeline && request.timeline.length > 0 && (
-          <div>
-            <h3 className="font-semibold text-gray-900 mb-3">Timeline</h3>
-            <div className="space-y-4">
+          <div className="mb-6">
+            <h2 className="text-lg font-bold text-gray-900 uppercase mb-4 pb-2 border-b-2 border-primary-600">
+              Timeline
+            </h2>
+            <div className="bg-white space-y-0">
               {request.timeline.map((event, index) => (
-                <div key={index} className="flex gap-4">
-                  <div className="flex flex-col items-center">
-                    <div className="w-3 h-3 bg-indigo-500 rounded-full"></div>
+                <div key={index} className="flex gap-4 py-3 px-1 border-b border-gray-200 last:border-0 hover:bg-gray-50 transition-colors">
+                  <div className="flex flex-col items-center pt-1">
+                    <div className="w-3 h-3 bg-primary-600 rounded-full ring-2 ring-primary-200"></div>
                     {index < request.timeline.length - 1 && (
-                      <div className="w-0.5 h-full bg-gray-200 mt-2"></div>
+                      <div className="w-0.5 h-full bg-gray-200 mt-2 min-h-[40px]"></div>
                     )}
                   </div>
-                  <div className="flex-1 pb-4">
-                    <div className="font-medium text-gray-900">{event.action}</div>
-                    <div className="text-sm text-gray-500">
+                  <div className="flex-1">
+                    <div className="font-semibold text-gray-900 mb-1">{event.action}</div>
+                    <div className="text-sm text-gray-600">
                       {moment(event.date).format('MMM D, YYYY h:mm A')}
-                      {event.by && ` • ${typeof event.by === 'object' ? event.by.email || `${event.by.firstName} ${event.by.lastName}` : event.by}`}
+                      {event.by && ` • ${typeof event.by === 'object' ? event.by.email || `${event.by.firstName || ''} ${event.by.lastName || ''}`.trim() : event.by}`}
                     </div>
                   </div>
                 </div>
@@ -757,21 +793,23 @@ const RequestDetailModal = ({
           </div>
         )}
 
-        {/* Attachments */}
+        {/* Attachments Section */}
         {request.attachments && request.attachments.length > 0 && (
-          <div>
-            <h3 className="font-semibold text-gray-900 mb-3">Attachments</h3>
-            <div className="space-y-2">
+          <div className="mb-6">
+            <h2 className="text-lg font-bold text-gray-900 uppercase mb-4 pb-2 border-b-2 border-primary-600">
+              Attachments
+            </h2>
+            <div className="bg-white space-y-2">
               {request.attachments.map((attachment, index) => (
                 <a
                   key={index}
                   href={attachment.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center gap-2 p-2 bg-gray-50 rounded-lg hover:bg-gray-100 transition-colors"
+                  className="flex items-center gap-3 p-3 bg-gray-50 rounded-lg hover:bg-primary-50 hover:border-primary-200 border border-gray-200 transition-all group"
                 >
-                  <FileText className="w-5 h-5 text-gray-400" />
-                  <span className="text-sm text-gray-700">{attachment.name}</span>
+                  <FileText className="w-5 h-5 text-gray-400 group-hover:text-primary-600 transition-colors" />
+                  <span className="text-sm font-medium text-gray-700 group-hover:text-primary-700">{attachment.name}</span>
                 </a>
               ))}
             </div>
@@ -783,9 +821,9 @@ const RequestDetailModal = ({
 }
 
 const DetailRow = ({ label, value }) => (
-  <div className="flex justify-between py-2 border-b border-gray-100">
-    <span className="text-gray-600">{label}:</span>
-    <span className="text-gray-900 font-medium">{value}</span>
+  <div className="flex justify-between items-center py-3 px-1 border-b border-gray-200 hover:bg-gray-50 transition-colors">
+    <span className="text-gray-600 font-medium text-sm">{label}:</span>
+    <span className="text-gray-900 font-semibold text-right max-w-md">{value}</span>
   </div>
 )
 

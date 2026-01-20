@@ -77,35 +77,39 @@ const CandidateDetail = () => {
 
   return (
     <div>
-      <div className="flex justify-between items-center mb-6">
-        <div className="flex items-center space-x-4">
-          <Link to="/recruitment/candidates">
-            <Button variant="secondary">
-              <ArrowLeft className="h-4 w-4 mr-2" />
-              Back
+      {/* Professional Header Banner */}
+      <div className="bg-gradient-to-r from-primary-700 to-primary-800 text-white px-6 py-8 mb-6 rounded-lg shadow-lg">
+        <div className="flex items-center justify-between">
+          <div className="flex items-center space-x-4">
+            <Link to="/recruitment/candidates">
+              <Button variant="secondary" className="bg-white/10 border-white/20 text-white hover:bg-white/20">
+                <ArrowLeft className="h-4 w-4 mr-2" />
+                Back
+              </Button>
+            </Link>
+            <div>
+              <h1 className="text-3xl font-bold mb-2">
+                {candidate.firstName} {candidate.lastName}
+              </h1>
+              <p className="text-primary-100">
+                {candidate.jobOpening?.title}
+              </p>
+              <p className="text-primary-200 text-sm font-mono mt-1">Candidate ID: {candidate._id?.slice(-8) || id}</p>
+            </div>
+          </div>
+          <Link to={`/recruitment/candidates/${id}/edit`}>
+            <Button className="bg-white text-primary-700 hover:bg-primary-50">
+              <Edit className="h-4 w-4 mr-2" />
+              Edit
             </Button>
           </Link>
-          <div>
-            <h1 className="text-3xl font-bold text-gray-900">
-              {candidate.firstName} {candidate.lastName}
-            </h1>
-            <p className="text-gray-600 mt-1">
-              {candidate.jobOpening?.title}
-            </p>
-          </div>
         </div>
-        <Link to={`/recruitment/candidates/${id}/edit`}>
-          <Button>
-            <Edit className="h-4 w-4 mr-2" />
-            Edit
-          </Button>
-        </Link>
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
         <div className="lg:col-span-2 space-y-6">
           <div className="card">
-            <h2 className="text-xl font-semibold text-gray-900 mb-4">Contact Information</h2>
+            <h2 className="text-lg font-bold text-gray-900 uppercase mb-4 pb-2 border-b-2 border-primary-600">Contact Information</h2>
             <dl className="space-y-3">
               <div className="flex items-start">
                 <Mail className="h-5 w-5 text-gray-400 mr-3 mt-0.5" />
@@ -125,7 +129,7 @@ const CandidateDetail = () => {
           </div>
 
           <div className="card">
-            <h2 className="text-xl font-semibold text-gray-900 mb-4">Application Details</h2>
+            <h2 className="text-lg font-bold text-gray-900 uppercase mb-4 pb-2 border-b-2 border-primary-600">Application Details</h2>
             <dl className="space-y-3">
               <div>
                 <dt className="text-sm font-medium text-gray-500">Job Opening</dt>
@@ -163,7 +167,7 @@ const CandidateDetail = () => {
 
           {candidate.coverLetter && (
             <div className="card">
-              <h2 className="text-xl font-semibold text-gray-900 mb-4">Cover Letter</h2>
+              <h2 className="text-lg font-bold text-gray-900 uppercase mb-4 pb-2 border-b-2 border-primary-600">Cover Letter</h2>
               <div className="prose max-w-none">
                 <p className="text-gray-700 whitespace-pre-wrap">{candidate.coverLetter}</p>
               </div>
@@ -172,7 +176,7 @@ const CandidateDetail = () => {
 
           {candidate.notes && (
             <div className="card">
-              <h2 className="text-xl font-semibold text-gray-900 mb-4">Notes</h2>
+              <h2 className="text-lg font-bold text-gray-900 uppercase mb-4 pb-2 border-b-2 border-primary-600">Notes</h2>
               <div className="prose max-w-none">
                 <p className="text-gray-700 whitespace-pre-wrap">{candidate.notes}</p>
               </div>
@@ -183,7 +187,7 @@ const CandidateDetail = () => {
         <div className="space-y-6">
           <div className="card">
             <div className="flex justify-between items-center mb-4">
-              <h2 className="text-xl font-semibold text-gray-900">Status</h2>
+              <h2 className="text-lg font-bold text-gray-900 uppercase pb-2 border-b-2 border-primary-600">Status</h2>
               <div className="flex space-x-2">
                 <Button
                   variant="secondary"
@@ -233,7 +237,7 @@ const CandidateDetail = () => {
           </div>
 
           <div className="card">
-            <h2 className="text-xl font-semibold text-gray-900 mb-4">Documents</h2>
+            <h2 className="text-lg font-bold text-gray-900 uppercase mb-4 pb-2 border-b-2 border-primary-600">Documents</h2>
             {candidate.resume ? (
               <div className="space-y-2">
                 <a
@@ -258,7 +262,7 @@ const CandidateDetail = () => {
           </div>
 
           <div className="card">
-            <h2 className="text-xl font-semibold text-gray-900 mb-4">Assignment</h2>
+            <h2 className="text-lg font-bold text-gray-900 uppercase mb-4 pb-2 border-b-2 border-primary-600">Assignment</h2>
             <dl className="space-y-3">
               {candidate.assignedRecruiter && (
                 <div>
@@ -275,7 +279,7 @@ const CandidateDetail = () => {
 
           {candidate.extractedSkills && candidate.extractedSkills.length > 0 && (
             <div className="card">
-              <h2 className="text-xl font-semibold text-gray-900 mb-4">Skills</h2>
+              <h2 className="text-lg font-bold text-gray-900 uppercase mb-4 pb-2 border-b-2 border-primary-600">Skills</h2>
               <div className="flex flex-wrap gap-2">
                 {candidate.extractedSkills.map((skill, index) => (
                   <span
@@ -295,7 +299,7 @@ const CandidateDetail = () => {
       <div className="mt-6">
         <div className="card">
           <div className="flex justify-between items-center mb-4">
-            <h2 className="text-xl font-semibold text-gray-900">Interviews</h2>
+            <h2 className="text-lg font-bold text-gray-900 uppercase pb-2 border-b-2 border-primary-600">Interviews</h2>
             <Button
               variant="secondary"
               size="sm"

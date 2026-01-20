@@ -285,12 +285,12 @@ const Employees = () => {
         const status = row.status || value
         if (!status) return '-'
         return (
-          <span className={`px-2 py-1 rounded-full text-xs font-medium ${
-            status === 'active' ? 'bg-green-100 text-green-800' :
-            status === 'notice_period' ? 'bg-yellow-100 text-yellow-800' :
-            'bg-red-100 text-red-800'
+          <span className={`px-3 py-1.5 rounded-full text-xs font-semibold shadow-sm ${
+            status === 'active' ? 'bg-gradient-to-r from-green-100 to-green-50 text-green-800 border border-green-200' :
+            status === 'notice_period' ? 'bg-gradient-to-r from-yellow-100 to-yellow-50 text-yellow-800 border border-yellow-200' :
+            'bg-gradient-to-r from-red-100 to-red-50 text-red-800 border border-red-200'
           }`}>
-            {status?.replace('_', ' ') || '-'}
+            {status?.replace('_', ' ').toUpperCase() || '-'}
           </span>
         )
       }
@@ -304,14 +304,14 @@ const Employees = () => {
           <div className="flex space-x-2 items-center flex-wrap gap-2">
             <Link
               to={`/employees/${row._id}`}
-              className="text-primary-600 hover:text-primary-800 active:text-primary-900 font-medium min-h-[44px] px-3 py-2 flex items-center"
+              className="text-primary-600 hover:text-primary-700 hover:bg-primary-50 active:text-primary-800 font-medium min-h-[44px] px-3 py-2 flex items-center rounded-md transition-all duration-200"
             >
               View
             </Link>
             <span className="text-gray-300 hidden sm:inline">|</span>
             <Link
               to={`/employees/${row._id}/edit`}
-              className="text-gray-600 hover:text-gray-800 active:text-gray-900 font-medium min-h-[44px] px-3 py-2 flex items-center"
+              className="text-gray-600 hover:text-gray-700 hover:bg-gray-50 active:text-gray-800 font-medium min-h-[44px] px-3 py-2 flex items-center rounded-md transition-all duration-200"
             >
               Edit
             </Link>
@@ -320,7 +320,7 @@ const Employees = () => {
                 <span className="text-gray-300 hidden sm:inline">|</span>
                 <button
                   onClick={() => handleDeleteClick(row)}
-                  className="text-red-600 hover:text-red-800 active:text-red-900 font-medium flex items-center gap-1 min-h-[44px] px-3 py-2"
+                  className="text-red-600 hover:text-red-700 hover:bg-red-50 active:text-red-800 font-medium flex items-center gap-1 min-h-[44px] px-3 py-2 rounded-md transition-all duration-200"
                 >
                   <Trash2 className="h-4 w-4" />
                   Delete
@@ -334,30 +334,43 @@ const Employees = () => {
   ]
 
   return (
-    <div>
-      <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-6">
-        <div>
-          <h1 className="text-3xl font-bold text-gray-900">Employees</h1>
-          <p className="text-gray-600 mt-1">Manage your organization's employees</p>
+    <div className="space-y-6">
+      {/* Enhanced Header Section */}
+      <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-8">
+        <div className="space-y-1">
+          <h1 className="text-3xl sm:text-4xl font-bold text-gray-900 tracking-tight">Employees</h1>
+          <p className="text-gray-600 text-sm sm:text-base">Manage your organization's employees efficiently</p>
         </div>
-        <div className="flex flex-wrap gap-2">
-          <Button variant="secondary" onClick={downloadTemplate}>
+        <div className="flex flex-wrap gap-2.5 w-full sm:w-auto">
+          <Button 
+            variant="secondary" 
+            onClick={downloadTemplate}
+            className="hover:bg-gray-100 transition-all duration-200 shadow-sm hover:shadow"
+          >
             <FileDown className="h-4 w-4 mr-2" />
             <span className="hidden sm:inline">Download Template</span>
             <span className="sm:hidden">Template</span>
           </Button>
-          <Button variant="secondary" onClick={() => setShowBulkImport(true)}>
+          <Button 
+            variant="secondary" 
+            onClick={() => setShowBulkImport(true)}
+            className="hover:bg-gray-100 transition-all duration-200 shadow-sm hover:shadow"
+          >
             <Upload className="h-4 w-4 mr-2" />
             <span className="hidden sm:inline">Bulk Import</span>
             <span className="sm:hidden">Import</span>
           </Button>
-          <Button variant="secondary" onClick={downloadAllCredentials}>
+          <Button 
+            variant="secondary" 
+            onClick={downloadAllCredentials}
+            className="hover:bg-gray-100 transition-all duration-200 shadow-sm hover:shadow"
+          >
             <Users className="h-4 w-4 mr-2" />
             <span className="hidden sm:inline">Download Credentials</span>
             <span className="sm:hidden">Credentials</span>
           </Button>
           <Link to="/employees/new">
-            <Button>
+            <Button className="bg-gradient-to-r from-primary-600 to-primary-700 hover:from-primary-700 hover:to-primary-800 shadow-md hover:shadow-lg transition-all duration-200">
               <Plus className="h-4 w-4 mr-2" />
               Add Employee
             </Button>
@@ -365,15 +378,16 @@ const Employees = () => {
         </div>
       </div>
 
-      <div className="card mb-6">
+      {/* Enhanced Filter Card */}
+      <div className="card mb-6 shadow-md hover:shadow-lg transition-shadow duration-200 border-t-4 border-t-primary-500">
         <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
           <div className="md:col-span-2">
             <div className="relative">
-              <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 h-5 w-5 text-gray-400" />
+              <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 h-5 w-5 text-gray-400 z-10" />
               <Input
                 type="text"
                 placeholder="Search by name, email, or employee ID..."
-                className="pl-10"
+                className="pl-10 focus:ring-2 focus:ring-primary-500 focus:border-primary-500"
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
               />
@@ -402,7 +416,8 @@ const Employees = () => {
         </div>
       </div>
 
-      <div className="card">
+      {/* Enhanced Table Card */}
+      <div className="card shadow-md hover:shadow-lg transition-shadow duration-200">
         <Table
           columns={columns}
           data={data?.data || []}
@@ -411,15 +426,16 @@ const Employees = () => {
         />
         
         {data?.pagination && data.pagination.total > 0 && (
-          <div className="mt-4 flex flex-col sm:flex-row justify-between items-center gap-4">
-            <div className="text-sm text-gray-700">
-              Showing {((page - 1) * 10) + 1} to {Math.min(page * 10, data.pagination.total)} of {data.pagination.total} results
+          <div className="mt-6 pt-4 border-t border-gray-200 flex flex-col sm:flex-row justify-between items-center gap-4">
+            <div className="text-sm text-gray-600 font-medium">
+              Showing <span className="text-gray-900 font-semibold">{((page - 1) * 10) + 1}</span> to <span className="text-gray-900 font-semibold">{Math.min(page * 10, data.pagination.total)}</span> of <span className="text-gray-900 font-semibold">{data.pagination.total}</span> results
             </div>
             <div className="flex space-x-2">
               <Button
                 variant="secondary"
                 onClick={() => setPage(p => Math.max(1, p - 1))}
                 disabled={page === 1}
+                className="disabled:opacity-40 disabled:cursor-not-allowed"
               >
                 Previous
               </Button>
@@ -427,6 +443,7 @@ const Employees = () => {
                 variant="secondary"
                 onClick={() => setPage(p => p + 1)}
                 disabled={page >= data.pagination.pages}
+                className="disabled:opacity-40 disabled:cursor-not-allowed"
               >
                 Next
               </Button>

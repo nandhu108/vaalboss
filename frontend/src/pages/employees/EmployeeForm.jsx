@@ -460,36 +460,56 @@ const EmployeeForm = () => {
   }
 
   return (
-    <div>
-      <div className="flex justify-between items-center mb-6">
-        <div>
-          <h1 className="text-3xl font-bold text-gray-900">
+    <div className="space-y-6">
+      {/* Enhanced Header */}
+      <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-8">
+        <div className="space-y-1">
+          <h1 className="text-3xl sm:text-4xl font-bold text-gray-900 tracking-tight">
             {isEdit ? 'Edit Employee' : 'Add Employee'}
           </h1>
-          <p className="text-gray-600 mt-1">
+          <p className="text-gray-600 text-sm sm:text-base">
             {isEdit ? 'Update employee information' : 'Add a new employee to the system'}
           </p>
         </div>
-        <Button variant="secondary" onClick={() => navigate('/employees')}>
+        <Button 
+          variant="secondary" 
+          onClick={() => navigate('/employees')}
+          className="hover:bg-gray-100 transition-all duration-200 shadow-sm hover:shadow"
+        >
           Cancel
         </Button>
       </div>
 
       {createdEmployeeCode && (
-        <div className="mb-6 p-4 bg-green-50 border border-green-200 rounded-lg">
-          <p className="text-green-800 font-medium">
-            ✅ Employee created successfully! Employee Code: <span className="font-bold">{createdEmployeeCode}</span>
-          </p>
-          <p className="text-green-600 text-sm mt-1">Redirecting to employee list...</p>
+        <div className="mb-6 p-5 bg-gradient-to-r from-green-50 to-emerald-50 border-l-4 border-green-500 rounded-lg shadow-md">
+          <div className="flex items-start">
+            <div className="flex-shrink-0">
+              <div className="h-8 w-8 bg-green-500 rounded-full flex items-center justify-center">
+                <span className="text-white font-bold">✓</span>
+              </div>
+            </div>
+            <div className="ml-3">
+              <p className="text-green-800 font-semibold text-base">
+                Employee created successfully!
+              </p>
+              <p className="text-green-700 text-sm mt-1">
+                Employee Code: <span className="font-bold text-lg">{createdEmployeeCode}</span>
+              </p>
+              <p className="text-green-600 text-xs mt-2">Redirecting to employee list...</p>
+            </div>
+          </div>
         </div>
       )}
 
-      <form onSubmit={handleSubmit} className="card space-y-8">
+      <form onSubmit={handleSubmit} className="card space-y-8 shadow-lg border-t-4 border-t-primary-500">
         {/* Personal Information Section */}
         <div>
-          <div className="border-b border-gray-200 pb-3 mb-6">
-            <h2 className="text-lg font-semibold text-gray-900">Personal Information</h2>
-            <p className="text-sm text-gray-500 mt-1">Basic personal details of the employee</p>
+          <div className="border-b-2 border-primary-200 pb-4 mb-6 bg-gradient-to-r from-primary-50 to-transparent -mx-6 px-6 py-3 rounded-t-lg">
+            <h2 className="text-xl font-bold text-gray-900 flex items-center gap-2">
+              <div className="h-8 w-1 bg-primary-500 rounded-full"></div>
+              Personal Information
+            </h2>
+            <p className="text-sm text-gray-600 mt-1 ml-3">Basic personal details of the employee</p>
           </div>
           
           <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
@@ -624,9 +644,12 @@ const EmployeeForm = () => {
 
         {/* Contact Information Section */}
         <div>
-          <div className="border-b border-gray-200 pb-3 mb-6">
-            <h2 className="text-lg font-semibold text-gray-900">Contact Information</h2>
-            <p className="text-sm text-gray-500 mt-1">Address, alternate contacts, and emergency contact details</p>
+          <div className="border-b-2 border-primary-200 pb-4 mb-6 bg-gradient-to-r from-primary-50 to-transparent -mx-6 px-6 py-3 rounded-t-lg">
+            <h2 className="text-xl font-bold text-gray-900 flex items-center gap-2">
+              <div className="h-8 w-1 bg-primary-500 rounded-full"></div>
+              Contact Information
+            </h2>
+            <p className="text-sm text-gray-600 mt-1 ml-3">Address, alternate contacts, and emergency contact details</p>
           </div>
           
           <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
@@ -744,9 +767,12 @@ const EmployeeForm = () => {
 
         {!isEdit && (
           <div className="mt-8">
-            <div className="border-b border-gray-200 pb-3 mb-6">
-              <h2 className="text-lg font-semibold text-gray-900">Account & Access</h2>
-              <p className="text-sm text-gray-500 mt-1">Choose the user role and password policy for the new account</p>
+            <div className="border-b-2 border-primary-200 pb-4 mb-6 bg-gradient-to-r from-primary-50 to-transparent -mx-6 px-6 py-3 rounded-t-lg">
+              <h2 className="text-xl font-bold text-gray-900 flex items-center gap-2">
+                <div className="h-8 w-1 bg-primary-500 rounded-full"></div>
+                Account & Access
+              </h2>
+              <p className="text-sm text-gray-600 mt-1 ml-3">Choose the user role and password policy for the new account</p>
             </div>
 
             <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
@@ -800,9 +826,12 @@ const EmployeeForm = () => {
 
         {/* Job Details Section */}
         <div>
-          <div className="border-b border-gray-200 pb-3 mb-6">
-            <h2 className="text-lg font-semibold text-gray-900">Job Details</h2>
-            <p className="text-sm text-gray-500 mt-1">Employment role and position information</p>
+          <div className="border-b-2 border-primary-200 pb-4 mb-6 bg-gradient-to-r from-primary-50 to-transparent -mx-6 px-6 py-3 rounded-t-lg">
+            <h2 className="text-xl font-bold text-gray-900 flex items-center gap-2">
+              <div className="h-8 w-1 bg-primary-500 rounded-full"></div>
+              Job Details
+            </h2>
+            <p className="text-sm text-gray-600 mt-1 ml-3">Employment role and position information</p>
           </div>
 
           <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
@@ -833,9 +862,12 @@ const EmployeeForm = () => {
 
         {/* Joining Details Section */}
         <div>
-          <div className="border-b border-gray-200 pb-3 mb-6">
-            <h2 className="text-lg font-semibold text-gray-900">Joining Details</h2>
-            <p className="text-sm text-gray-500 mt-1">Employee joining and employment information</p>
+          <div className="border-b-2 border-primary-200 pb-4 mb-6 bg-gradient-to-r from-primary-50 to-transparent -mx-6 px-6 py-3 rounded-t-lg">
+            <h2 className="text-xl font-bold text-gray-900 flex items-center gap-2">
+              <div className="h-8 w-1 bg-primary-500 rounded-full"></div>
+              Joining Details
+            </h2>
+            <p className="text-sm text-gray-600 mt-1 ml-3">Employee joining and employment information</p>
           </div>
 
           <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
@@ -946,9 +978,12 @@ const EmployeeForm = () => {
 
         {/* Organization Details Section */}
         <div>
-          <div className="border-b border-gray-200 pb-3 mb-6">
-            <h2 className="text-lg font-semibold text-gray-900">Organization Details</h2>
-            <p className="text-sm text-gray-500 mt-1">Branch, shift, salary, and employment status</p>
+          <div className="border-b-2 border-primary-200 pb-4 mb-6 bg-gradient-to-r from-primary-50 to-transparent -mx-6 px-6 py-3 rounded-t-lg">
+            <h2 className="text-xl font-bold text-gray-900 flex items-center gap-2">
+              <div className="h-8 w-1 bg-primary-500 rounded-full"></div>
+              Organization Details
+            </h2>
+            <p className="text-sm text-gray-600 mt-1 ml-3">Branch, shift, salary, and employment status</p>
           </div>
 
           <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
@@ -997,9 +1032,12 @@ const EmployeeForm = () => {
 
         {/* Financial Information Section */}
         <div>
-          <div className="border-b border-gray-200 pb-3 mb-6">
-            <h2 className="text-lg font-semibold text-gray-900">Financial Information</h2>
-            <p className="text-sm text-gray-500 mt-1">Bank account details for salary processing</p>
+          <div className="border-b-2 border-primary-200 pb-4 mb-6 bg-gradient-to-r from-primary-50 to-transparent -mx-6 px-6 py-3 rounded-t-lg">
+            <h2 className="text-xl font-bold text-gray-900 flex items-center gap-2">
+              <div className="h-8 w-1 bg-primary-500 rounded-full"></div>
+              Financial Information
+            </h2>
+            <p className="text-sm text-gray-600 mt-1 ml-3">Bank account details for salary processing</p>
           </div>
 
           <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
@@ -1045,9 +1083,12 @@ const EmployeeForm = () => {
 
         {/* Statutory Details Section */}
         <div>
-          <div className="border-b border-gray-200 pb-3 mb-6">
-            <h2 className="text-lg font-semibold text-gray-900">Statutory Details</h2>
-            <p className="text-sm text-gray-500 mt-1">PF, ESI, and other statutory information</p>
+          <div className="border-b-2 border-primary-200 pb-4 mb-6 bg-gradient-to-r from-primary-50 to-transparent -mx-6 px-6 py-3 rounded-t-lg">
+            <h2 className="text-xl font-bold text-gray-900 flex items-center gap-2">
+              <div className="h-8 w-1 bg-primary-500 rounded-full"></div>
+              Statutory Details
+            </h2>
+            <p className="text-sm text-gray-600 mt-1 ml-3">PF, ESI, and other statutory information</p>
           </div>
 
           <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
@@ -1078,17 +1119,19 @@ const EmployeeForm = () => {
           </div>
         </div>
 
-        <div className="flex justify-end space-x-4 pt-6 border-t border-gray-200">
+        <div className="flex flex-col sm:flex-row justify-end space-y-3 sm:space-y-0 sm:space-x-4 pt-6 border-t-2 border-gray-200 bg-gray-50 -mx-6 px-6 py-4 rounded-b-lg">
           <Button
             type="button"
             variant="secondary"
             onClick={() => navigate('/employees')}
+            className="w-full sm:w-auto hover:bg-gray-200 transition-all duration-200"
           >
             Cancel
           </Button>
           <Button
             type="submit"
             isLoading={mutation.isLoading}
+            className="w-full sm:w-auto bg-gradient-to-r from-primary-600 to-primary-700 hover:from-primary-700 hover:to-primary-800 shadow-md hover:shadow-lg transition-all duration-200"
           >
             {isEdit ? 'Update Employee' : 'Create Employee'}
           </Button>

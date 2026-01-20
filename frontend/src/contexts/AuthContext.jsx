@@ -1,9 +1,12 @@
+// Note: This file exports both a hook (useAuth) and a component (AuthProvider)
+// Fast Refresh will do a full reload for this file, which is expected behavior
 import { createContext, useContext, useState, useEffect } from 'react'
 import { useNavigate } from 'react-router-dom'
 import api from '../services/api'
 
 const AuthContext = createContext()
 
+// Custom hook to use auth context
 export const useAuth = () => {
   const context = useContext(AuthContext)
   if (!context) {
@@ -12,7 +15,8 @@ export const useAuth = () => {
   return context
 }
 
-export const AuthProvider = ({ children }) => {
+// Auth Provider Component
+function AuthProvider({ children }) {
   const [user, setUser] = useState(null)
   const [loading, setLoading] = useState(true)
   const navigate = useNavigate()
@@ -84,6 +88,28 @@ export const AuthProvider = ({ children }) => {
       }
       return { success: false, message: 'Login failed' }
     } catch (error) {
+      // Handle network errors specifically
+      if (!error.response) {
+        // Network error - server unreachable
+        if (error.code === 'ERR_NETWORK' || error.code === 'ERR_FAILED') {
+          return { 
+            success: false, 
+            message: 'Unable to connect to server. The server may be down or unreachable. Please check that your backend server is running on localhost:5000 and try again.' 
+          }
+        }
+        // Timeout error
+        if (error.code === 'ECONNABORTED') {
+          return { 
+            success: false, 
+            message: 'Request timed out. The server is taking too long to respond. Please try again.' 
+          }
+        }
+        return { 
+          success: false, 
+          message: error.message || 'Network error. Please check your connection and try again.' 
+        }
+      }
+      // Handle HTTP errors
       return { 
         success: false, 
         message: error.response?.data?.message || 'Login failed. Please check your credentials.' 
@@ -128,3 +154,5 @@ export const AuthProvider = ({ children }) => {
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>
 }
+
+export { AuthProvider }

@@ -1,7 +1,8 @@
 import axios from 'axios'
 
-// Use production backend URL for both development and production
-const baseURL = 'https://vaalhr.onrender.com/api'
+// Use environment variable or fallback to localhost
+// For local development, set VITE_API_URL=http://localhost:5000/api in .env file
+const baseURL = import.meta.env.VITE_API_URL || 'http://localhost:5000/api'
 
 const api = axios.create({
   baseURL,
@@ -80,9 +81,15 @@ api.interceptors.response.use(
       }
     }
 
-    // Handle network errors
+    // Handle network errors (ERR_FAILED, ERR_NETWORK, etc.)
     if (!error.response) {
-      error.message = 'Network error. Please check your connection.'
+      if (error.code === 'ERR_NETWORK' || error.code === 'ERR_FAILED') {
+        error.message = 'Unable to connect to server. The server may be down or unreachable. Please check your internet connection or try again later.'
+      } else if (error.code === 'ECONNABORTED' || error.message.includes('timeout')) {
+        error.message = 'Request timed out. The server is taking too long to respond. Please try again.'
+      } else {
+        error.message = 'Network error. Please check your connection and try again.'
+      }
     }
 
     // Handle other errors

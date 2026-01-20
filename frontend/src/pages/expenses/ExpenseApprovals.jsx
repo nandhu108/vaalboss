@@ -203,7 +203,7 @@ const ExpenseApprovals = () => {
       </div>
 
       {selected && (
-        <Modal isOpen={true} onClose={() => setSelected(null)} title="Review Expense Claim" size="large">
+        <Modal isOpen={true} onClose={() => setSelected(null)} title="" size="large">
           {detailQuery.isLoading && (
             <div className="py-6">
               <LoadingSpinner size="md" text="Loading claim details..." />
@@ -219,31 +219,60 @@ const ExpenseApprovals = () => {
             </div>
           )}
           {currentDetail && (
-            <div className="space-y-4">
-              <div className="flex items-start justify-between">
-                <div>
-                  <div className="text-lg font-semibold">{currentDetail.title}</div>
-                  <div className="text-sm text-gray-600">{currentDetail.purpose}</div>
-                  <div className="text-xs text-gray-500">{currentDetail.tripType}</div>
-                </div>
-                <div className="text-right">
-                  <div className="text-sm text-gray-500">Original Total</div>
-                  <div className="text-xl font-semibold text-gray-900">₹{(currentDetail.totalAmount || 0).toLocaleString('en-IN')}</div>
-                  {itemsOverride.length > 0 && (
-                    <div className="text-xs text-gray-600">Adjusted: ₹{adjustedTotal.toLocaleString('en-IN')}</div>
-                  )}
+            <div className="space-y-0">
+              {/* Professional Header Banner */}
+              <div className="bg-gradient-to-r from-primary-700 to-primary-800 text-white px-6 py-6 -mx-6 -mt-6 mb-6 rounded-t-lg">
+                <div className="flex items-center justify-between">
+                  <div>
+                    <h1 className="text-2xl font-bold mb-1">Expense Claim Details</h1>
+                    <p className="text-primary-100 text-sm">{currentDetail.title}</p>
+                    <p className="text-primary-200 text-xs font-mono mt-1">Claim ID: {currentDetail._id?.slice(-8) || selected._id?.slice(-8)}</p>
+                  </div>
+                  <div className="text-right">
+                    <div className="text-primary-100 text-sm mb-1">Total Amount</div>
+                    <div className="text-2xl font-bold">₹{(currentDetail.totalAmount || 0).toLocaleString('en-IN')}</div>
+                    {itemsOverride.length > 0 && (
+                      <div className="text-primary-200 text-xs mt-1">Adjusted: ₹{adjustedTotal.toLocaleString('en-IN')}</div>
+                    )}
+                  </div>
                 </div>
               </div>
 
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-2 text-sm text-gray-700">
-                <div>Employee: {currentDetail.employee?.firstName} {currentDetail.employee?.lastName} ({currentDetail.employee?.employeeId})</div>
-                <div>Department: {currentDetail.employee?.department?.name || '—'}</div>
-                <div>Dates: {currentDetail.startDate ? new Date(currentDetail.startDate).toLocaleDateString() : '—'} - {currentDetail.endDate ? new Date(currentDetail.endDate).toLocaleDateString() : '—'}</div>
-                <div>Status: <span className={`px-2 py-1 rounded-full text-xs ${statusBadge(currentDetail.status)}`}>{currentDetail.status}</span></div>
+              {/* EXPENSE INFORMATION Section */}
+              <div className="mb-6">
+                <h2 className="text-lg font-bold text-gray-900 uppercase mb-4 pb-2 border-b-2 border-primary-600">
+                  Expense Information
+                </h2>
+                <div className="bg-white space-y-0">
+                  <DetailRow label="Employee" value={`${currentDetail.employee?.firstName || ''} ${currentDetail.employee?.lastName || ''}`.trim() || 'N/A'} />
+                  <DetailRow label="Employee ID" value={currentDetail.employee?.employeeId || 'N/A'} />
+                  <DetailRow label="Department" value={currentDetail.employee?.department?.name || 'N/A'} />
+                  <DetailRow label="Purpose" value={currentDetail.purpose || 'N/A'} />
+                  <DetailRow label="Trip Type" value={currentDetail.tripType ? currentDetail.tripType.charAt(0).toUpperCase() + currentDetail.tripType.slice(1) : 'N/A'} />
+                  <DetailRow 
+                    label="Status" 
+                    value={
+                      <span className={`px-3 py-1 rounded-full text-sm font-medium inline-block ${statusBadge(currentDetail.status)}`}>
+                        {currentDetail.status?.charAt(0).toUpperCase() + currentDetail.status?.slice(1)}
+                      </span>
+                    } 
+                  />
+                  <DetailRow 
+                    label="Dates" 
+                    value={
+                      currentDetail.startDate && currentDetail.endDate
+                        ? `${new Date(currentDetail.startDate).toLocaleDateString()} - ${new Date(currentDetail.endDate).toLocaleDateString()}`
+                        : 'N/A'
+                    } 
+                  />
+                </div>
               </div>
 
-              <div>
-                <div className="font-semibold text-gray-900 mb-2">Line Items (edit to partially approve)</div>
+              {/* LINE ITEMS Section */}
+              <div className="mb-6">
+                <h2 className="text-lg font-bold text-gray-900 uppercase mb-4 pb-2 border-b-2 border-primary-600">
+                  Line Items {itemsOverride.length > 0 && '(Edit to partially approve)'}
+                </h2>
                 <div className="space-y-2">
                   {(currentDetail.items || []).map((it, idx) => {
                     const override = itemsOverride.find(o => Number(o.index) === idx)
@@ -274,19 +303,28 @@ const ExpenseApprovals = () => {
                 </div>
               </div>
 
-              <div>
-                <div className="font-semibold text-gray-900 mb-2">Attachments</div>
-                <div className="flex flex-wrap gap-2">
-                  {(currentDetail.attachments || []).map((att, idx) => (
-                    <a key={idx} href={att.url} target="_blank" rel="noopener noreferrer" className="btn btn-secondary btn-sm inline-flex items-center">
-                      <UploadCloud className="h-4 w-4 mr-1" /> {att.name}
-                    </a>
-                  ))}
-                  {(!currentDetail.attachments || currentDetail.attachments.length === 0) && (
-                    <div className="text-sm text-gray-500">No attachments</div>
-                  )}
+              {/* ATTACHMENTS Section */}
+              {(currentDetail.attachments && currentDetail.attachments.length > 0) && (
+                <div className="mb-6">
+                  <h2 className="text-lg font-bold text-gray-900 uppercase mb-4 pb-2 border-b-2 border-primary-600">
+                    Attachments
+                  </h2>
+                  <div className="bg-white space-y-2">
+                    {currentDetail.attachments.map((att, idx) => (
+                      <a 
+                        key={idx} 
+                        href={att.url} 
+                        target="_blank" 
+                        rel="noopener noreferrer" 
+                        className="flex items-center gap-3 p-3 bg-gray-50 rounded-lg hover:bg-primary-50 hover:border-primary-200 border border-gray-200 transition-all group"
+                      >
+                        <UploadCloud className="h-5 w-5 text-gray-400 group-hover:text-primary-600 transition-colors" />
+                        <span className="text-sm font-medium text-gray-700 group-hover:text-primary-700">{att.name}</span>
+                      </a>
+                    ))}
+                  </div>
                 </div>
-              </div>
+              )}
 
               <div>
                 <label className="block text-sm font-medium text-gray-700 mb-1">Approver Note {selected?.status === 'rejected' && '(required)'}</label>
@@ -345,6 +383,13 @@ const ExpenseApprovals = () => {
     </div>
   )
 }
+
+const DetailRow = ({ label, value }) => (
+  <div className="flex justify-between items-center py-3 px-1 border-b border-gray-200 hover:bg-gray-50 transition-colors">
+    <span className="text-gray-600 font-medium text-sm">{label}:</span>
+    <span className="text-gray-900 font-semibold text-right max-w-md">{value}</span>
+  </div>
+)
 
 export default ExpenseApprovals
 

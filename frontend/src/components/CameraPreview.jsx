@@ -53,7 +53,7 @@ const CameraPreview = ({ camera, showDetection = true, onFaceDetected }) => {
     const token = localStorage.getItem('token')
     tokenRef.current = token
     if (imageRef.current) {
-      const apiBase = import.meta.env.PROD ? 'https://vaalhr.onrender.com' : ''
+      const apiBase = import.meta.env.PROD ? 'https://vaalboss.onrender.com' : ''
       const liveUrl = `${apiBase}/api/cameras/${camera._id}/live${token ? `?token=${encodeURIComponent(token)}` : ''}`
       imageRef.current.src = liveUrl
     }

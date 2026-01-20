@@ -53,9 +53,9 @@ const Login = () => {
                       <div className="text-sm text-red-600 mt-2 space-y-1">
                         <p className="font-semibold">Troubleshooting steps:</p>
                         <ul className="list-disc list-inside space-y-1 ml-2">
-                          <li>Make sure your backend server is running on localhost:5000</li>
                           <li>Check your internet connection</li>
-                          <li>Verify the server is running at: {import.meta.env.VITE_API_URL || 'http://localhost:5000/api'}</li>
+                          <li>Verify the server is running at: {import.meta.env.VITE_API_URL || 'https://vaalboss.onrender.com/api'}</li>
+                          <li>If using localhost, set VITE_API_URL=http://localhost:5000/api in .env file</li>
                           <li>Try refreshing the page and logging in again</li>
                         </ul>
                       </div>

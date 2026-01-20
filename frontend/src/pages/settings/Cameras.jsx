@@ -131,7 +131,7 @@ const Cameras = () => {
       return;
     }
 
-    const apiBase = import.meta.env.VITE_API_URL || (import.meta.env.PROD ? 'https://vaalhr.onrender.com' : window.location.origin);
+    const apiBase = import.meta.env.VITE_API_URL || (import.meta.env.PROD ? 'https://vaalboss.onrender.com' : window.location.origin);
     const streamUrl = `${apiBase}/api/cameras/${camera._id}/live-stream?interval=1000&token=${encodeURIComponent(token)}`;
     
     const eventSource = new EventSource(streamUrl);

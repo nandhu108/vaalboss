@@ -1,8 +1,9 @@
 import axios from 'axios'
 
-// Use environment variable or fallback to localhost
+// Use environment variable or fallback to Render production URL
 // For local development, set VITE_API_URL=http://localhost:5000/api in .env file
-const baseURL = import.meta.env.VITE_API_URL || 'http://localhost:5000/api'
+// Production default: https://vaalboss.onrender.com/api
+const baseURL = import.meta.env.VITE_API_URL || 'https://vaalboss.onrender.com/api'
 
 const api = axios.create({
   baseURL,

@@ -28,7 +28,8 @@ const corsOptions = {
       'http://localhost:5175',
       'http://127.0.0.1:5173',
       'http://127.0.0.1:3000',
-      'https://vaalhr.onrender.com',
+      'https://vaalboss.onrender.com',
+      'https://vaalhr.onrender.com', // Keep old URL for backward compatibility
       process.env.FRONTEND_URL,
       process.env.VITE_API_URL?.replace('/api', ''),
     ].filter(Boolean); // Remove undefined values

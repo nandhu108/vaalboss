@@ -80,7 +80,7 @@ const CameraPreviewPage = () => {
 
     // Create EventSource for SSE stream (token passed as query param since EventSource doesn't support headers)
     // Use the same base URL as the API service
-    const apiBase = import.meta.env.VITE_API_URL || (import.meta.env.PROD ? 'https://vaalhr.onrender.com' : window.location.origin)
+    const apiBase = import.meta.env.VITE_API_URL || (import.meta.env.PROD ? 'https://vaalboss.onrender.com' : window.location.origin)
     const streamUrl = `${apiBase}/api/cameras/${id}/live-stream?interval=${refreshInterval}&token=${encodeURIComponent(token)}`
     
     const eventSource = new EventSource(streamUrl)

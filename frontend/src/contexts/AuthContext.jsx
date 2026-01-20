@@ -94,7 +94,7 @@ function AuthProvider({ children }) {
         if (error.code === 'ERR_NETWORK' || error.code === 'ERR_FAILED') {
           return { 
             success: false, 
-            message: 'Unable to connect to server. The server may be down or unreachable. Please check that your backend server is running on localhost:5000 and try again.' 
+            message: 'Unable to connect to server. The server may be down or unreachable. Please check your internet connection and try again.' 
           }
         }
         // Timeout error

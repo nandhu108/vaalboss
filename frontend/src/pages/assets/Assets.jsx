@@ -218,7 +218,7 @@ const Assets = () => {
           <input ref={importInputRef} type="file" accept=".csv" className="hidden" onChange={handleImport} />
 
           <a
-            href={`${import.meta.env.PROD ? 'https://vaalhr.onrender.com' : ''}/api/assets/export?format=csv`}
+            href={`${import.meta.env.PROD ? 'https://vaalboss.onrender.com' : ''}/api/assets/export?format=csv`}
             className="btn btn-secondary inline-flex items-center"
           >
             <Download className="h-4 w-4 mr-2" /> Export CSV

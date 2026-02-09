@@ -1,7 +1,7 @@
 import { X } from 'lucide-react'
 import { useEffect, useState } from 'react'
 
-const Modal = ({ isOpen, onClose, title, children, size = 'md' }) => {
+const Modal = ({ isOpen, onClose, title, children }) => {
   const [isMobile, setIsMobile] = useState(false)
 
   useEffect(() => {
@@ -28,25 +28,16 @@ const Modal = ({ isOpen, onClose, title, children, size = 'md' }) => {
 
   if (!isOpen) return null
 
-  const sizeClasses = {
-    sm: 'max-w-md',
-    md: 'max-w-lg',
-    lg: 'max-w-2xl',
-    xl: 'max-w-4xl',
-    full: 'max-w-7xl',
-    large: 'max-w-2xl'
-  }
-
   return (
     <div className="fixed inset-0 z-50 overflow-y-auto safe-area-top safe-area-bottom">
-      <div className="flex items-center justify-center min-h-screen px-2 sm:px-4 pt-4 pb-4 sm:pb-20 text-center sm:block sm:p-0">
+      <div className="flex items-center justify-center min-h-screen px-2 sm:px-4 py-4 sm:py-8">
         <div 
           className="fixed inset-0 transition-opacity bg-gray-900 bg-opacity-50" 
           onClick={onClose}
           aria-label="Close modal"
         ></div>
 
-        <div className={`inline-block align-bottom bg-white rounded-lg sm:rounded-lg text-left overflow-hidden shadow-xl transform transition-all sm:my-8 sm:align-middle ${isMobile ? 'max-w-full' : sizeClasses[size]} w-full max-w-[95vw] sm:max-w-none max-h-[95vh] sm:max-h-[85vh] flex flex-col ${isMobile ? 'rounded-none' : ''}`}>
+        <div className={`relative z-10 inline-block w-full max-w-[95vw] sm:max-w-[800px] max-h-[95vh] sm:max-h-[85vh] bg-white rounded-lg sm:rounded-lg text-left overflow-hidden shadow-xl transform transition-all flex flex-col ${isMobile ? 'rounded-none' : ''}`}>
           <div className="bg-white px-3 sm:px-4 md:px-6 pt-4 sm:pt-5 pb-4 sm:pb-6 overflow-y-auto flex-1 scrollbar-thin">
             <div className="flex items-center justify-between mb-4 sticky top-0 bg-white pb-2 border-b border-gray-200 z-10">
               <h3 className="text-base sm:text-lg font-semibold text-gray-900 pr-2 truncate">{title}</h3>
